@@ -99,11 +99,10 @@
     .credentials { border-top: 1px solid #3b3b3b; }
     .credential { display: flex; justify-content: space-between; gap: 18px; padding: 15px 0; border-bottom: 1px solid #3b3b3b; font-size: 14px; }
     .credential b { color: var(--yellow); font-size: 12px; white-space: nowrap; }
-    .reviews { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .review { position: relative; min-height: 240px; padding: 30px; border: 1px solid #3b3b3b; background: #191919; }
-    .review::before { content: "“"; display: block; color: var(--yellow); font-size: 52px; line-height: .85; }
-    .review blockquote { margin: 15px 0 25px; font-size: clamp(20px, 3vw, 28px); font-weight: 700; line-height: 1.45; }
-    .review figcaption { color: #b5b5b5; font-size: 12px; }
+    .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .review { min-width: 0; margin: 0; padding: 10px; border: 1px solid #3b3b3b; background: #191919; }
+    .review img { display: block; width: 100%; height: auto; }
+    .review figcaption { padding: 12px 8px 5px; color: #d0d0d0; font-size: 12px; line-height: 1.6; }
     .review-note { margin-top: 18px; color: #9b9b9b; font-size: 11px; }
     .benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .benefit { padding: 25px; border: 1px solid #d9d6cc; background: #fffefa; color: var(--black); }
@@ -261,14 +260,15 @@
       <div class="wrap">
         <div class="section-head">
           <div class="eyebrow">From the coaching floor</div>
-          <h2>회원의 말로 확인한<br>현장 지도 경험</h2>
-          <p>산후 회원을 직접 지도하며 얻은 관점을 트레이너 교육에 담았습니다.</p>
+          <h2>회원의 실제 후기에서<br>확인한 지도 경험</h2>
+          <p>회원의 반응과 지도 과정이 드러나는 후기를 골랐습니다. 트레이너가 현장에서 어떻게 관찰하고 소통하는지 확인해 보세요.</p>
         </div>
         <div class="reviews">
-          <figure class="review"><blockquote>지금까지 내가 배에 힘을 잘못 쓰고 있었구나.</blockquote><figcaption>산후 코어 코칭 9회차 수강생</figcaption></figure>
-          <figure class="review"><blockquote>기능에 집중해서 믿음이 갔어요.</blockquote><figcaption>산후 코어 코칭 수강생 인터뷰</figcaption></figure>
+          <figure class="review"><img src="assets/testimonials/member-story-01.webp" alt="몸무게는 같은데 배가 달라졌고, 화면으로 보면서 아픈 곳에 따라 동작을 수정해줘 신기했다는 산후 회원 후기" loading="lazy"><figcaption>산후 1:1 코칭 후기 · 회원의 통증과 반응에 맞춰 동작을 조정한 경험</figcaption></figure>
+          <figure class="review"><img src="assets/testimonials/member-story-02.webp" alt="배에 힘을 주던 방식이 잘못됐다는 점을 알게 되었다는 산후 회원 후기" loading="lazy"><figcaption>산후 1:1 코칭 후기 · 호흡과 복부 사용을 새롭게 이해한 경험</figcaption></figure>
+          <figure class="review"><img src="assets/testimonials/member-story-03.webp" alt="처음에는 온라인 수업이 의심스러웠지만 선생님이 몸을 잘 이해해준다는 것을 알게 되었다는 후기" loading="lazy"><figcaption>산후 1:1 온라인 코칭 후기 · 회원의 몸을 이해하는 소통에 대한 경험</figcaption></figure>
         </div>
-        <p class="review-note" style="color:#666">두 후기는 산후 회원 1:1 코칭 수강생의 실제 후기입니다. 트레이너 교육 워크숍 후기는 첫 기수 종료 후 반영합니다.</p>
+        <p class="review-note" style="color:#666">모두 산후 회원 1:1 코칭의 실제 후기이며, 트레이너 교육 수강 후기는 아닙니다. 회원의 경험과 결과에는 개인차가 있습니다.</p>
       </div>
     </section>
 
