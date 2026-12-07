@@ -97,17 +97,23 @@
     .coach-highlight span { color: #c2c2c2; font-size: 12px; line-height: 1.6; }
     .field-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .field-photo { margin: 0; border: 1px solid #3b3b3b; background: #191919; }
-    .field-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .field-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
     .field-photo figcaption { padding: 12px 14px; color: #d0d0d0; font-size: 12px; }
     .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
     .review { min-width: 0; margin: 0; padding: 10px; border: 1px solid #3b3b3b; background: #191919; }
     .review img { display: block; width: 100%; height: auto; }
     .review figcaption { padding: 12px 8px 5px; color: #d0d0d0; font-size: 12px; line-height: 1.6; }
     .review-note { margin-top: 18px; color: #9b9b9b; font-size: 11px; }
-    .benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .benefit { padding: 25px; border: 1px solid #d9d6cc; background: #fffefa; color: var(--black); }
+    .benefit small { display: block; margin-bottom: 10px; color: #6b5e00; font-size: 11px; font-weight: 800; letter-spacing: .06em; }
     .benefit h3 { margin: 0 0 8px; font-size: 18px; }
     .benefit p { margin: 0; color: #666; font-size: 14px; }
+    .delivery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
+    .delivery-card { padding: 22px 24px; border: 1px solid #3b3b3b; background: #191919; }
+    .delivery-card h3 { margin: 0 0 12px; color: var(--yellow); font-size: 18px; }
+    .delivery-card ol, .delivery-card ul { margin: 0; padding-left: 20px; color: #d0d0d0; font-size: 14px; }
+    .delivery-card li + li { margin-top: 7px; }
     .workshop-next { margin-top: 24px; padding: 24px; background: var(--black); color: var(--white); }
     .workshop-next b { color: var(--yellow); }
     .form-wrap { padding: 22px; border-radius: var(--radius); background: #fff; color: #222; }
@@ -125,7 +131,7 @@
       .wrap { width: min(100% - 36px, 560px); }
       .topbar { height: 62px; }
       .hero { padding: 76px 0 70px; }
-      .grid-3, .persona-grid, .promise, .reviews, .benefit-grid, .agenda, .coach-highlights, .field-gallery { grid-template-columns: 1fr; }
+      .grid-3, .persona-grid, .promise, .reviews, .benefit-grid, .agenda, .coach-highlights, .field-gallery, .delivery-grid { grid-template-columns: 1fr; }
       .copy-card { width: min(100% - 36px, 560px); }
       .section { padding: 70px 0; }
       .section-head { margin-bottom: 28px; }
@@ -231,7 +237,7 @@
         <div class="coach-intro">
           <div class="eyebrow">WomanCore Founder · 현장 트레이너</div>
           <h2>산후 여성을 전문적으로 만나 온<br><span style="color:var(--yellow)">정혜린 코치</span></h2>
-          <p>2024년 산후 여성 전문 브랜드 우먼코어를 시작해 3년째 산후 여성만을 전문적으로 지도하고 있습니다. 미국·독일·영국에 거주하는 여성 회원들과는 줌으로 수업하고, 새봄 산후조리원과 고은 여성병원 산후조리원, 송도건강생활지원센터에서는 산후운동 수업과 특강 강사로 활동했습니다. 검단 아라건강생활지원센터의 보건소 연계 특강도 진행했습니다. 지금도 트레이너이자 필라테스 강사로 현장에서 회원을 직접 지도하며, 온라인과 대면 현장에서 쌓은 사례를 교육에 담고 있습니다.</p>
+          <p>2024년 산후 여성 전문 브랜드 우먼코어를 시작해 3년째 산후 여성만을 전문적으로 지도하고 있습니다. 미국·독일·영국에 거주하는 여성 회원들과 줌으로 수업하고, 국내에서도 대전·대구·울산·서울·인천 등 여러 지역의 엄마들을 코칭해 왔습니다. 새봄 산후조리원과 고은 여성병원 산후조리원, 송도건강생활지원센터에서는 산후운동 수업과 특강 강사로 활동했고, 검단 아라건강생활지원센터의 보건소 연계 특강도 진행했습니다. 지금도 트레이너이자 필라테스 강사로 현장에서 회원을 직접 지도하며, 온라인과 대면 현장에서 쌓은 사례를 교육에 담고 있습니다.</p>
         </div>
         <div class="coach-highlights" aria-label="정혜린 코치의 현장 경험">
           <div class="coach-highlight"><strong>2024년 시작 · 3년차</strong><span>산후 여성 전문 브랜드 WomanCore를 운영하며 산후 여성을 지도합니다.</span></div>
@@ -267,14 +273,17 @@
       <div class="wrap">
         <div class="section-head">
           <div class="eyebrow">What you get</div>
-          <h2>신청하면 이런 내용을<br>함께 가져갑니다</h2>
-          <p>이번 웨비나는 무료입니다. 회원 지도 현장의 고민을 먼저 받아, 라이브 Q&amp;A에서 다룹니다.</p>
+          <h2>신청자 전원 혜택<br>신청만 해도 드려요</h2>
+          <p>신청서를 작성하고 카카오톡 안내방에 입장해 주세요. 자료 2종을 안내방에서 보내 드립니다.</p>
         </div>
         <div class="benefit-grid">
-          <article class="benefit"><h3>산후 회원 OT의 핵심 질문</h3><p>출산 경험과 회원의 목표를 이해하기 위해 상담에서 살펴볼 관점을 정리합니다.</p></article>
-          <article class="benefit"><h3>실제 상담 사례 분석</h3><p>회원의 고민을 듣고, 확인한 내용을 설명하고, 다음 운동 방향을 제안하는 예를 봅니다.</p></article>
-          <article class="benefit"><h3>참가자 질문 라이브 Q&amp;A</h3><p>사전 설문에 남긴 질문을 바탕으로 현장에서 막막했던 상황을 함께 이야기합니다.</p></article>
-          <article class="benefit"><h3>다음 실전 워크숍 안내</h3><p>2월 20일 예정된 산후 회원 OT 실전 워크숍의 상세 내용을 먼저 안내합니다.</p></article>
+          <article class="benefit"><small>신청자 전원 · 자료 1</small><h3>산후 회원 핵심 질문 &amp; 답변 모음</h3><p>Zoom 상담에서 엄마들이 실제로 물었던 질문과 상담에서 바로 쓸 수 있는 답변을 정리했어요.</p></article>
+          <article class="benefit"><small>신청자 전원 · 자료 2</small><h3>산후 회원 상담 플로우 프레임워크</h3><p>국내 회원 상담 사례로 정리한 첫 상담의 흐름<br><strong>듣기 → 확인 → 설명 → 제안</strong></p></article>
+          <article class="benefit"><small>웨비나 참여·후기 작성 혜택</small><h3>2월 실전 워크숍 5만 원 할인</h3><p>라이브에 참여하거나 녹화 영상을 보고 후기 폼을 제출하면 2월 20일 워크숍 신청 시 5만 원 할인 혜택을 드려요.</p></article>
+        </div>
+        <div class="delivery-grid">
+          <article class="delivery-card"><h3>이렇게 신청하세요</h3><ol><li>아래 신청서를 작성해 주세요.</li><li>제출 후 카카오톡 안내방에 입장해 주세요.</li></ol></article>
+          <article class="delivery-card"><h3>이렇게 받아요</h3><ul><li>자료 2종: 카카오톡 안내방에서 전달</li><li>녹화 영상: 라이브 참석이 어려우면 안내방으로 링크 발송</li><li>후기 폼: 웨비나 종료 후 안내방에 공유</li></ul></article>
         </div>
         <div class="workshop-next"><b>다음 교육 · 2027년 2월 20일(토)</b><br>유료 실전 워크숍 · 산후 회원 OT 질문지, 상담 기록지, 평가 체크리스트를 활용한 실습 예정 · 시간과 비용은 추후 안내</div>
         <div class="actions"><a class="button" href="#application">무료 웨비나 신청하기</a><span style="color:#aaa;font-size:12px">온라인 · 약 3~5분 신청 · 선착순이 아닌 사전 수요조사</span></div>
