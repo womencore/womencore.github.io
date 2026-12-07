@@ -3,238 +3,318 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ec">
-  <meta name="description" content="출산 1년 이내 여성 회원을 위한 상담·평가·세일즈 전략. WomanCore Trainer Education 무료 온라인 웨비나에 참여하세요.">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="PT·필라테스 트레이너를 위한 산후 회원 OT 실전 무료 웨비나. 산후 회원 상담·평가·설명·운동 제안의 흐름을 90분에 정리합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="산후 회원 OT, 어떻게 해야 등록으로 이어질까? | WomanCore Trainer Education">
+  <meta property="og:description" content="산전·산후 회원을 지도하거나 지도하고 싶은 트레이너를 위한 무료 온라인 웨비나. 2027년 1월 14일 밤 10시 30분.">
+  <meta property="og:url" content="https://womencore.github.io/trainer-education/">
+  <link rel="canonical" href="https://womencore.github.io/trainer-education/">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://docs.google.com">
+  <link rel="preconnect" href="https://open.kakao.com">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
   <title>산후 회원 OT, 어떻게 해야 등록으로 이어질까? | WomanCore Trainer Education</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f7f3ec;
+      --yellow: #F1DB46;
+      --yellow-soft: #FBF3B8;
+      --black: #111111;
+      --ink: #171717;
       --white: #fffefa;
-      --ink: #26352e;
-      --muted: #68736c;
-      --green: #365c4a;
-      --green-dark: #294738;
-      --sage: #dce7dc;
-      --line: #d9ded6;
-      --peach: #f1d9c8;
-      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --gray: #b9b9b9;
+      --line: #353535;
+      --paper: #f4f2ec;
+      --radius: 8px;
+      font-family: "Paperlogy", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      color: var(--white);
+      background: var(--black);
       scroll-behavior: smooth;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.65; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--black); color: var(--white); line-height: 1.7; word-break: keep-all; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
     .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-    .topbar { height: 78px; display: flex; align-items: center; justify-content: space-between; }
-    .brand { font-size: 13px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    .brand span { color: var(--green); }
-    .top-link { font-size: 13px; text-decoration: none; border-bottom: 1px solid #8c998f; padding-bottom: 3px; }
-    .hero { position: relative; overflow: hidden; min-height: 660px; display: grid; align-items: center; padding: 76px 0 92px; }
-    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
-    .hero::before { width: 470px; height: 470px; right: -85px; top: 48px; background: radial-gradient(circle at 35% 35%, #e8d7c4, #e5e3d5 55%, #d9e3d9); opacity: .82; }
-    .hero::after { width: 310px; height: 310px; right: 0; top: 152px; border: 1px solid rgba(54,92,74,.25); transform: rotate(-23deg); }
-    .hero-inner { position: relative; z-index: 1; max-width: 680px; }
-    .eyebrow { display: inline-flex; gap: 10px; align-items: center; color: var(--green); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 800; }
-    .eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
-    h1 { margin: 22px 0 16px; max-width: 650px; font-family: var(--serif); font-size: clamp(42px, 6vw, 72px); font-weight: 500; letter-spacing: -.055em; line-height: 1.12; }
-    h1 em { color: var(--green); font-style: normal; }
-    .subtitle { max-width: 570px; margin: 0; color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 30px 0 28px; color: #45544a; font-size: 14px; }
-    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-    .hero-meta b { font-weight: 700; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-    .button { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; padding: 0 24px; border: 0; border-radius: 4px; background: var(--green); color: white; font: inherit; font-size: 14px; font-weight: 750; text-decoration: none; transition: background .2s, transform .2s; }
-    .button:hover { background: var(--green-dark); transform: translateY(-1px); }
-    .button[aria-disabled="true"] { background: #84948a; cursor: default; }
-    .button[aria-disabled="true"]:hover { transform: none; }
-    .link-note { font-size: 12px; color: var(--muted); }
-    .hero-side { position: absolute; z-index: 1; right: 5%; bottom: 82px; width: 245px; padding: 22px; background: rgba(255,254,250,.88); border: 1px solid rgba(54,92,74,.12); box-shadow: 0 14px 40px rgba(38,53,46,.08); }
-    .hero-side small { display: block; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    .hero-side strong { display: block; margin: 8px 0 0; font-family: var(--serif); font-size: 28px; font-weight: 500; line-height: 1.15; }
-    .hero-side strong span { color: var(--green); }
-    .section { padding: 102px 0; }
-    .section.white { background: var(--white); }
-    .section-head { max-width: 640px; margin-bottom: 44px; }
-    .section-label { color: var(--green); text-transform: uppercase; font-size: 11px; letter-spacing: .16em; font-weight: 800; }
-    h2 { margin: 12px 0 14px; font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); font-weight: 500; letter-spacing: -.04em; line-height: 1.2; }
-    .section-head p { margin: 0; color: var(--muted); }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { min-height: 220px; padding: 26px; background: var(--paper); border: 1px solid var(--line); }
-    .card-num { color: #8ca392; font-family: var(--serif); font-size: 24px; }
-    .card h3 { margin: 25px 0 8px; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: start; }
-    .split .section-head { position: sticky; top: 30px; margin: 0; }
-    .steps { border-top: 1px solid var(--line); }
-    .step { display: grid; grid-template-columns: 58px 1fr; gap: 20px; padding: 23px 0; border-bottom: 1px solid var(--line); }
-    .step-no { color: var(--green); font-family: var(--serif); font-size: 25px; }
-    .step h3 { margin: 0 0 5px; font-size: 16px; }
-    .step p { margin: 0; color: var(--muted); font-size: 14px; }
-    .agenda { background: var(--sage); }
-    .agenda-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; }
-    .agenda .section-head { margin: 0; }
-    .duration { margin-top: 28px; color: var(--green); font-family: var(--serif); font-size: 34px; }
-    .agenda-list { border-top: 1px solid rgba(38,53,46,.22); }
-    .agenda-row { display: grid; grid-template-columns: 86px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid rgba(38,53,46,.22); font-size: 14px; }
-    .agenda-row time { color: var(--green); font-variant-numeric: tabular-nums; }
-    .audience { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .pill { padding: 9px 14px; border: 1px solid #c5d2c7; border-radius: 999px; color: #42564a; font-size: 13px; }
-    .event-panel { display: grid; grid-template-columns: 1fr 1fr; background: var(--green-dark); color: white; }
-    .event-block { padding: 34px; }
-    .event-block + .event-block { border-left: 1px solid rgba(255,255,255,.2); }
-    .event-block small { color: #c9d7cb; text-transform: uppercase; letter-spacing: .13em; font-size: 10px; }
-    .event-block h3 { margin: 10px 0 5px; font-family: var(--serif); font-size: 26px; font-weight: 500; }
-    .event-block p { margin: 0; color: #e2e9e2; font-size: 14px; }
-    .cta { padding: 100px 0 110px; text-align: center; background: #eee8dd; }
-    .cta .section-label { display: inline-block; }
-    .cta h2 { max-width: 650px; margin: 14px auto; }
-    .cta p { max-width: 500px; margin: 0 auto 28px; color: var(--muted); }
-    footer { padding: 25px 0; background: var(--ink); color: #dce3dc; font-size: 11px; letter-spacing: .04em; }
-    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .topbar { display: flex; height: 72px; align-items: center; justify-content: space-between; border-bottom: 1px solid #303030; }
+    .brand { font-size: 13px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .brand span { color: var(--yellow); }
+    .top-cta { border: 1px solid var(--yellow); border-radius: 999px; padding: 8px 16px; color: var(--yellow); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .eyebrow { color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .hero { position: relative; overflow: hidden; padding: 106px 0 100px; background: radial-gradient(ellipse at 85% 20%, #292919 0, transparent 40%), var(--black); }
+    .hero::after { content: ""; position: absolute; width: 320px; height: 320px; border: 1px solid rgba(241,219,70,.28); border-radius: 50%; right: -95px; bottom: -170px; box-shadow: 0 0 0 40px rgba(241,219,70,.025), 0 0 0 80px rgba(241,219,70,.02); }
+    .hero-copy { position: relative; z-index: 1; max-width: 780px; }
+    h1 { max-width: 820px; margin: 22px 0 18px; font-size: clamp(42px, 7vw, 82px); font-weight: 800; letter-spacing: -.055em; line-height: 1.12; }
+    h1 em { color: var(--yellow); font-style: normal; }
+    .lead { max-width: 640px; color: #d0d0d0; font-size: clamp(16px, 2vw, 20px); line-height: 1.8; }
+    .hero-sub { margin-top: 12px; color: #9d9d9d; font-size: 14px; }
+    .event-strip { display: flex; flex-wrap: wrap; gap: 9px; margin: 30px 0; }
+    .event-chip { border: 1px solid #4b4b39; border-radius: 999px; padding: 8px 13px; color: #f3f3e9; font-size: 13px; }
+    .event-chip strong { color: var(--yellow); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+    .button { display: inline-flex; min-height: 54px; align-items: center; justify-content: center; border: 2px solid var(--yellow); border-radius: 4px; padding: 0 23px; background: var(--yellow); color: var(--black); font: inherit; font-size: 14px; font-weight: 800; text-decoration: none; transition: transform .18s, background .18s; }
+    .button:hover { transform: translateY(-2px); background: #f8e96d; }
+    .button.outline { background: transparent; color: var(--yellow); }
+    .button.small { min-height: 46px; font-size: 13px; }
+    .copy-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 24px 0; background: #1a1a1a; border-top: 1px solid #333; border-bottom: 1px solid #333; }
+    .copy-card { padding: 18px 20px; background: #202020; border-left: 3px solid var(--yellow); }
+    .copy-card small { display: block; margin-bottom: 8px; color: var(--yellow); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .copy-card p { margin: 0; font-size: 15px; font-weight: 650; }
+    .section { padding: 92px 0; }
+    .section.light { background: var(--paper); color: var(--black); }
+    .section.yellow { background: var(--yellow); color: var(--black); }
+    .section-head { max-width: 700px; margin-bottom: 38px; }
+    .section-head h2 { margin: 12px 0; font-size: clamp(32px, 5vw, 52px); font-weight: 800; letter-spacing: -.045em; line-height: 1.2; }
+    .section-head p { max-width: 620px; margin: 0; color: #ababab; font-size: 15px; }
+    .light .section-head p { color: #5d5d5d; }
+    .yellow .section-head p { color: #393727; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .tile { min-height: 205px; padding: 24px; border: 1px solid #3d3d3d; background: #191919; }
+    .tile .num { color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+    .tile h3 { margin: 22px 0 8px; font-size: 18px; line-height: 1.4; }
+    .tile p { margin: 0; color: #b9b9b9; font-size: 14px; }
+    .persona-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .persona { display: flex; gap: 14px; padding: 18px; border: 1px solid #dedbd1; background: #fffefa; color: var(--black); }
+    .check { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border-radius: 50%; background: var(--yellow); font-weight: 900; }
+    .persona strong { display: block; font-size: 15px; }
+    .persona span { display: block; margin-top: 3px; color: #606060; font-size: 13px; }
+    .agenda { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
+    .duration { color: var(--yellow); font-size: 32px; font-weight: 800; letter-spacing: -.03em; }
+    .agenda-list { border-top: 1px solid #4b4b4b; }
+    .agenda-row { display: grid; grid-template-columns: 93px 1fr; gap: 15px; padding: 17px 0; border-bottom: 1px solid #4b4b4b; font-size: 14px; }
+    .agenda-row time { color: var(--yellow); font-weight: 750; font-variant-numeric: tabular-nums; }
+    .promise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .promise-card { padding: 25px; background: var(--yellow); color: var(--black); }
+    .promise-card .n { font-size: 13px; font-weight: 800; }
+    .promise-card h3 { margin: 23px 0 9px; font-size: 21px; line-height: 1.35; }
+    .promise-card p { margin: 0; font-size: 14px; }
+    .authority { display: grid; grid-template-columns: .95fr 1.05fr; gap: 58px; align-items: start; }
+    .coach-intro { padding: 28px; border: 1px solid #3c3c3c; background: #191919; }
+    .coach-intro h3 { margin: 10px 0 8px; font-size: 25px; }
+    .coach-intro p { margin: 0; color: #c7c7c7; font-size: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 23px; }
+    .stat { padding: 14px; background: #242424; }
+    .stat strong { display: block; color: var(--yellow); font-size: 22px; font-weight: 850; }
+    .stat span { display: block; color: #c2c2c2; font-size: 11px; }
+    .credentials { border-top: 1px solid #3b3b3b; }
+    .credential { display: flex; justify-content: space-between; gap: 18px; padding: 15px 0; border-bottom: 1px solid #3b3b3b; font-size: 14px; }
+    .credential b { color: var(--yellow); font-size: 12px; white-space: nowrap; }
+    .reviews { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .review { position: relative; min-height: 240px; padding: 30px; border: 1px solid #3b3b3b; background: #191919; }
+    .review::before { content: "“"; display: block; color: var(--yellow); font-size: 52px; line-height: .85; }
+    .review blockquote { margin: 15px 0 25px; font-size: clamp(20px, 3vw, 28px); font-weight: 700; line-height: 1.45; }
+    .review figcaption { color: #b5b5b5; font-size: 12px; }
+    .review-note { margin-top: 18px; color: #9b9b9b; font-size: 11px; }
+    .benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .benefit { padding: 25px; border: 1px solid #d9d6cc; background: #fffefa; color: var(--black); }
+    .benefit h3 { margin: 0 0 8px; font-size: 18px; }
+    .benefit p { margin: 0; color: #666; font-size: 14px; }
+    .workshop-next { margin-top: 24px; padding: 24px; background: var(--black); color: var(--white); }
+    .workshop-next b { color: var(--yellow); }
+    .form-wrap { padding: 22px; border-radius: var(--radius); background: #fff; color: #222; }
+    .form-frame { display: block; width: 100%; height: 1900px; border: 0; background: #fff; }
+    .form-note { margin: 18px 0 0; color: #4f4f4f; font-size: 13px; }
+    .after-form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 18px; padding: 21px; border: 1px solid #454545; background: #181818; }
+    .after-form p { margin: 0; color: #d0d0d0; font-size: 14px; }
+    .footer { padding: 28px 0 90px; border-top: 1px solid #303030; color: #a1a1a1; font-size: 11px; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .sticky-cta { position: fixed; right: 18px; bottom: 16px; z-index: 20; display: flex; gap: 8px; }
+    .sticky-cta .button { min-height: 44px; padding: 0 15px; font-size: 12px; }
+    .skip-link { position: absolute; left: -9999px; }
+    .skip-link:focus { left: 10px; top: 10px; z-index: 100; padding: 12px; background: var(--yellow); color: var(--black); }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 36px, 560px); }
-      .topbar { height: 66px; }
-      .hero { min-height: 750px; align-items: start; padding: 72px 0 250px; }
-      .hero::before { width: 300px; height: 300px; top: auto; right: -84px; bottom: 34px; }
-      .hero::after { width: 250px; height: 250px; top: auto; right: -27px; bottom: 59px; }
-      .hero-side { right: auto; left: 18px; bottom: 60px; width: 205px; padding: 16px; }
-      .hero-side strong { font-size: 24px; }
-      .section { padding: 76px 0; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: auto; }
-      .card h3 { margin-top: 16px; }
-      .split, .agenda-grid { grid-template-columns: 1fr; gap: 34px; }
-      .split .section-head { position: static; }
-      .event-panel { grid-template-columns: 1fr; }
-      .event-block + .event-block { border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
-      .event-block { padding: 25px; }
-      .cta { padding: 78px 0; }
+      .topbar { height: 62px; }
+      .hero { padding: 76px 0 70px; }
+      .copy-options, .grid-3, .persona-grid, .promise, .authority, .reviews, .benefit-grid, .agenda { grid-template-columns: 1fr; }
+      .section { padding: 70px 0; }
+      .section-head { margin-bottom: 28px; }
+      .agenda { gap: 28px; }
+      .form-wrap { padding: 10px; margin-inline: -7px; }
+      .form-frame { height: 2500px; }
+      .sticky-cta { left: 10px; right: 10px; bottom: 9px; }
+      .sticky-cta .button { flex: 1; padding: 0 8px; }
+      .footer { padding-bottom: 80px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
   <header class="wrap topbar">
     <div class="brand">WomanCore <span>Trainer Education</span></div>
-    <a class="top-link" href="#program">웨비나 안내</a>
+    <a class="top-cta" href="#application">무료 웨비나 신청</a>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <div class="eyebrow">Free Online Webinar · 90 min</div>
-        <h1>산후 회원 OT,<br><em>어떻게 해야</em><br>등록으로 이어질까?</h1>
-        <p class="subtitle">출산 1년 이내 여성 회원을 위한 상담·평가·세일즈 전략. 막막했던 첫 대화를 회원에게 필요한 운동 계획으로 연결하는 방법을 함께 살펴봅니다.</p>
-        <div class="hero-meta" aria-label="웨비나 일정과 진행 방식">
-          <span>◷ <b>2027.01.14 (목) 22:30</b></span>
-          <span>↳ <b>01.15 (금) 00:00 종료</b></span>
-          <span>온라인 · 무료</span>
+  <main id="main">
+    <section class="hero" id="intro">
+      <div class="wrap hero-copy">
+        <div class="eyebrow">WomanCore Trainer Education · Free Webinar</div>
+        <h1>산후 회원 OT,<br><em>어떻게 해야 등록으로</em><br>이어질까?</h1>
+        <p class="lead">회원의 이야기를 듣고, 현재 상태를 살피고, 필요한 운동 방향을 자신 있게 제안하는 방법을 90분에 정리합니다.</p>
+        <p class="hero-sub">PT·필라테스·요가 강사와 산전·산후 운동 지도자를 위한 현장형 무료 웨비나</p>
+        <div class="event-strip">
+          <span class="event-chip"><strong>2027.01.14 (목) 22:30</strong></span>
+          <span class="event-chip">다음 날 00:00 종료</span>
+          <span class="event-chip">온라인 · 무료 · 90분</span>
         </div>
-        <div class="hero-actions">
-          <a class="button js-register" href="#register" aria-disabled="true" tabindex="-1">신청 링크 연결 준비 중</a>
-          <span class="link-note js-link-note">신청 폼을 완성하면 이 버튼에 링크가 연결됩니다.</span>
+        <div class="actions">
+          <a class="button" href="#application">지금 무료 신청하기</a>
+          <a class="button outline" href="#curriculum">커리큘럼 먼저 보기</a>
         </div>
       </div>
-      <aside class="hero-side" aria-label="유료 실전 워크숍 안내">
-        <small>다음 교육</small>
-        <strong>산후 회원 OT<br><span>실전 워크숍</span></strong>
-        <small style="margin-top:12px">2027.02.20 · 시간 추후 안내</small>
-      </aside>
     </section>
 
-    <section class="section white" id="program">
+    <section class="section copy-options" aria-label="웨비나 소개 카피">
+      <div class="wrap copy-card">
+        <small>이런 고민이 있는 트레이너에게</small>
+        <p>산후 회원이 처음 왔을 때 무엇을 묻고, 무엇을 확인해야 할지 막막한가요? 첫 OT에서 필요한 질문과 판단 기준을 함께 정리합니다.</p>
+      </div>
+      <div class="wrap copy-card">
+        <small>웨비나에서 얻어갈 결과</small>
+        <p>상담에서 기능 확인, 결과 설명, 운동 제안까지 이어지는 산후 회원 OT의 핵심 흐름을 익힙니다.</p>
+      </div>
+    </section>
+
+    <section class="section light" id="who">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-label">What you will learn</div>
-          <h2>운동을 권하기 전에,<br>먼저 이해하는 상담</h2>
-          <p>산후 회원의 이야기를 듣고 현재 상태를 살핀 뒤, 이해하기 쉬운 설명과 다음 단계로 이어가는 OT의 기본 흐름을 다룹니다.</p>
+          <div class="eyebrow">Who should attend</div>
+          <h2>이런 트레이너를 위한<br>웨비나입니다</h2>
+          <p>현재 지도 경험이 없어도 괜찮습니다. 산전·산후 회원을 처음 만날 때 필요한 관점부터 다룹니다.</p>
         </div>
-        <div class="cards">
-          <article class="card"><div class="card-num">01</div><h3>산후 회원 이해하기</h3><p>출산 후 신체 변화와 일반 회원 상담과의 차이를 살펴봅니다.</p></article>
-          <article class="card"><div class="card-num">02</div><h3>OT 질문과 기능 확인</h3><p>상담 질문, 안전 확인, 호흡·복벽 반응 등 기능을 살피는 순서를 익힙니다.</p></article>
-          <article class="card"><div class="card-num">03</div><h3>설명에서 제안으로</h3><p>확인한 내용을 회원이 이해할 언어로 설명하고 현실적인 운동 계획을 제안합니다.</p></article>
-        </div>
-        <div class="audience" aria-label="대상">
-          <span class="pill">PT 트레이너</span><span class="pill">필라테스 강사</span><span class="pill">요가 강사</span><span class="pill">산전·산후 운동 지도자</span><span class="pill">지도 경험이 없어도 참여 가능</span>
+        <div class="persona-grid">
+          <div class="persona"><span class="check">✓</span><div><strong>산후 회원 상담이 처음인 PT 트레이너</strong><span>무엇을 먼저 물어야 할지, 어디까지 안내해야 할지 정리가 필요한 분</span></div></div>
+          <div class="persona"><span class="check">✓</span><div><strong>산후 회원을 지도 중인 필라테스·요가 강사</strong><span>호흡과 복벽 반응을 회원의 운동 방향과 연결하고 싶은 분</span></div></div>
+          <div class="persona"><span class="check">✓</span><div><strong>산전·산후 전문성을 키우려는 운동 지도자</strong><span>출산 경험 유무와 관계없이 전문적인 상담 역량을 갖추고 싶은 분</span></div></div>
+          <div class="persona"><span class="check">✓</span><div><strong>상담을 신뢰와 등록으로 연결하고 싶은 분</strong><span>과장이나 불안 조성 없이 서비스의 가치를 설명하고 싶은 분</span></div></div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap">
+    <section class="section" id="curriculum">
+      <div class="wrap agenda">
         <div class="section-head">
-          <div class="section-label">A clearer first conversation</div>
-          <h2>웨비나에서 함께 살펴볼 질문</h2>
-          <p>정답을 외우기보다, 회원을 이해하고 안전하고 현실적인 다음 단계를 찾는 관점을 나눕니다.</p>
-        </div>
-        <div class="cards">
-          <article class="card"><div class="card-num">01</div><h3>첫 OT에서 무엇을 물어야 할까?</h3><p>출산과 회복 경험, 운동 목표를 편안하게 파악하는 질문을 살펴봅니다.</p></article>
-          <article class="card"><div class="card-num">02</div><h3>무엇을 확인하고 어떻게 설명할까?</h3><p>호흡과 복벽 반응을 살피고, 확인한 내용을 과장 없이 전달하는 방법을 다룹니다.</p></article>
-          <article class="card"><div class="card-num">03</div><h3>어떤 운동 방향을 제안할까?</h3><p>회원의 상태와 생활 여건을 고려해 다음 단계를 함께 정하는 관점을 소개합니다.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section agenda">
-      <div class="wrap agenda-grid">
-        <div class="section-head">
-          <div class="section-label">90-minute session</div>
-          <h2>퇴근 후 만나는<br>실전 웨비나</h2>
+          <div class="eyebrow">90-minute curriculum</div>
+          <h2>퇴근 후 만나는<br>산후 OT 실전 웨비나</h2>
           <p>현장 업무를 마친 뒤 참여할 수 있도록 늦은 저녁에 진행합니다. 종료 시각은 다음 날 00:00입니다.</p>
           <div class="duration">22:30 — 24:00</div>
         </div>
         <div class="agenda-list">
           <div class="agenda-row"><time>00–10분</time><span>오프닝 · 산후 회원 OT가 달라야 하는 이유</span></div>
-          <div class="agenda-row"><time>10–30분</time><span>PART 1 · 산후 회원 이해하기</span></div>
-          <div class="agenda-row"><time>30–50분</time><span>PART 2 · 산후 회원 OT 실전</span></div>
-          <div class="agenda-row"><time>50–70분</time><span>PART 3 · 회원의 고민을 운동 제안으로 잇기</span></div>
-          <div class="agenda-row"><time>70–80분</time><span>PART 4 · 실제 상담 사례 분석</span></div>
-          <div class="agenda-row"><time>80–90분</time><span>유료 실전 워크숍 소개 · Q&amp;A</span></div>
+          <div class="agenda-row"><time>10–30분</time><span>산후 회원의 신체 변화와 상담의 차이</span></div>
+          <div class="agenda-row"><time>30–50분</time><span>첫 OT에서 필요한 질문과 기능 확인</span></div>
+          <div class="agenda-row"><time>50–70분</time><span>평가 결과 설명과 현실적인 운동 제안</span></div>
+          <div class="agenda-row"><time>70–80분</time><span>산후 회원 상담 사례 분석</span></div>
+          <div class="agenda-row"><time>80–90분</time><span>2월 실전 워크숍 소개 · 라이브 Q&amp;A</span></div>
         </div>
       </div>
     </section>
 
-    <section class="section white">
+    <section class="section yellow" id="promises">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-label">More practice</div>
-          <h2>무료 웨비나 다음에는<br>직접 해보는 실전 워크숍</h2>
-          <p>현장에서 바로 활용할 수 있도록 OT 질문지, 상담 기록지, 평가 체크리스트를 활용한 실습형 교육을 준비하고 있습니다.</p>
+          <div class="eyebrow" style="color:#111">After the webinar</div>
+          <h2>90분 후, 이 세 가지가<br>선명해집니다</h2>
+          <p>산후 회원에게 필요한 것을 단정하지 않고, 트레이너가 확인하고 설명할 수 있는 기준을 정리합니다.</p>
         </div>
-        <div class="event-panel">
-          <div class="event-block"><small>Free webinar</small><h3>산후 회원 OT, 어떻게 해야 등록으로 이어질까?</h3><p>2027년 1월 14일(목) 22:30 — 1월 15일(금) 00:00 · 온라인 무료</p></div>
-          <div class="event-block"><small>Paid practical workshop</small><h3>산후 회원 OT 실전 워크숍</h3><p>2027년 2월 20일(토) · 시간 및 상세 안내 추후 공지</p></div>
+        <div class="promise">
+          <article class="promise-card"><div class="n">PROMISE 01</div><h3>첫 대화에서 무엇을 물을지 안다</h3><p>출산과 회복 경험, 회원의 목표와 일상 어려움을 듣는 질문의 방향을 잡습니다.</p></article>
+          <article class="promise-card"><div class="n">PROMISE 02</div><h3>무엇을 관찰할지 안다</h3><p>호흡과 복벽 반응을 살피고, 운동 중 추가 확인이나 의뢰가 필요한 신호를 구분합니다.</p></article>
+          <article class="promise-card"><div class="n">PROMISE 03</div><h3>다음 운동을 설명할 수 있다</h3><p>확인한 내용과 아직 확인이 필요한 점을 나눠 회원에게 이해하기 쉽게 전달합니다.</p></article>
         </div>
       </div>
     </section>
 
-    <section class="cta" id="register">
+    <section class="section" id="coach">
+      <div class="wrap authority">
+        <div>
+          <div class="eyebrow">Instructor</div>
+          <h2 style="margin:12px 0;font-size:clamp(32px,5vw,48px);line-height:1.2">현장 경험을<br><span style="color:var(--yellow)">트레이너 교육으로</span></h2>
+          <p style="max-width:490px;color:#bdbdbd">정혜린 코치가 산후 회원 지도와 기관 교육 현장에서 쌓아 온 사례를 바탕으로, 현장에 적용할 수 있는 상담 관점을 나눕니다.</p>
+          <div class="stats">
+            <div class="stat"><strong>400회+</strong><span>1:1 코어 코칭 수업</span></div>
+            <div class="stat"><strong>4개국</strong><span>해외 수강생 지도</span></div>
+            <div class="stat"><strong>SBS</strong><span>생방송 투데이 출연</span></div>
+            <div class="stat"><strong>기관 강의</strong><span>보건소·산후조리원·대학</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="coach-intro">
+            <div class="eyebrow">WomanCore 대표</div>
+            <h3>정혜린 · 산후코어회복코치</h3>
+            <p>산후 회원의 상담과 움직임을 직접 지도해 온 경험을 바탕으로, 트레이너가 회원의 몸을 존중하며 전문성을 전달하는 방법을 교육합니다.</p>
+          </div>
+          <div class="credentials" style="margin-top:18px">
+            <div class="credential"><span>생활스포츠지도사 2급 · 보디빌딩</span><b>자격</b></div>
+            <div class="credential"><span>스포츠재활전문가 1급 · 운동처방사 1급</span><b>자격</b></div>
+            <div class="credential"><span>InCORE Method 복직근이개 회복 전문가 등록</span><b>전문 과정</b></div>
+            <div class="credential"><span>새봄여성병원 산후조리원 · 송도건강생활지원센터 강의</span><b>현장 강의</b></div>
+            <div class="credential"><span>서울디지털대학교 스포츠재활 특강</span><b>교육</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="reviews">
       <div class="wrap">
-        <div class="section-label">Join the webinar</div>
-        <h2>산후 회원을 지도하는 일이<br>조금 덜 막막해지도록</h2>
-        <p>현재 지도하고 있거나, 앞으로 산전·산후 회원을 만나고 싶은 운동 지도자라면 함께해 주세요.</p>
-        <a class="button js-register" href="#register" aria-disabled="true" tabindex="-1">신청 링크 연결 준비 중</a>
-        <p class="link-note js-link-note" style="margin-top:12px">신청 폼을 완성하면 이 버튼에 링크가 연결됩니다.</p>
+        <div class="section-head">
+          <div class="eyebrow">From the coaching floor</div>
+          <h2>회원의 말로 확인한<br>현장 지도 경험</h2>
+          <p>산후 회원을 직접 지도하며 얻은 관점을 트레이너 교육에 담았습니다.</p>
+        </div>
+        <div class="reviews">
+          <figure class="review"><blockquote>지금까지 내가 배에 힘을 잘못 쓰고 있었구나.</blockquote><figcaption>산후 코어 코칭 9회차 수강생</figcaption></figure>
+          <figure class="review"><blockquote>기능에 집중해서 믿음이 갔어요.</blockquote><figcaption>산후 코어 코칭 수강생 인터뷰</figcaption></figure>
+        </div>
+        <p class="review-note" style="color:#666">두 후기는 산후 회원 1:1 코칭 수강생의 실제 후기입니다. 트레이너 교육 워크숍 후기는 첫 기수 종료 후 반영합니다.</p>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What you get</div>
+          <h2>신청하면 이런 내용을<br>함께 가져갑니다</h2>
+          <p>이번 웨비나는 무료입니다. 회원 지도 현장의 고민을 먼저 받아, 라이브 Q&amp;A에서 다룹니다.</p>
+        </div>
+        <div class="benefit-grid">
+          <article class="benefit"><h3>산후 회원 OT의 핵심 질문</h3><p>출산 경험과 회원의 목표를 이해하기 위해 상담에서 살펴볼 관점을 정리합니다.</p></article>
+          <article class="benefit"><h3>실제 상담 사례 분석</h3><p>회원의 고민을 듣고, 확인한 내용을 설명하고, 다음 운동 방향을 제안하는 예를 봅니다.</p></article>
+          <article class="benefit"><h3>참가자 질문 라이브 Q&amp;A</h3><p>사전 설문에 남긴 질문을 바탕으로 현장에서 막막했던 상황을 함께 이야기합니다.</p></article>
+          <article class="benefit"><h3>다음 실전 워크숍 안내</h3><p>2월 20일 예정된 산후 회원 OT 실전 워크숍의 상세 내용을 먼저 안내합니다.</p></article>
+        </div>
+        <div class="workshop-next"><b>다음 교육 · 2027년 2월 20일(토)</b><br>유료 실전 워크숍 · 산후 회원 OT 질문지, 상담 기록지, 평가 체크리스트를 활용한 실습 예정 · 시간과 비용은 추후 안내</div>
+        <div class="actions"><a class="button" href="#application">무료 웨비나 신청하기</a><span style="color:#aaa;font-size:12px">온라인 · 약 3~5분 신청 · 선착순이 아닌 사전 수요조사</span></div>
+      </div>
+    </section>
+
+    <section class="section yellow" id="application">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow" style="color:#111">Register now</div>
+          <h2>산후 회원을 지도하는<br>트레이너라면 신청하세요</h2>
+          <p>아직 지도 경험이 없어도 참여할 수 있습니다. 설문을 작성해 현재의 고민과 배우고 싶은 내용을 알려주세요.</p>
+        </div>
+        <div class="form-wrap">
+          <iframe class="form-frame" title="산전·산후 회원 지도 현황 및 교육 수요 조사 · 무료 웨비나 신청서" src="https://docs.google.com/forms/d/e/1FAIpQLScgs5rAWi-3ycgqcrDbqD2NQENFI8lFCRjIG7cvFbIGUnMnXA/viewform?embedded=true" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">설문을 불러오는 중입니다. <a href="https://docs.google.com/forms/d/e/1FAIpQLScgs5rAWi-3ycgqcrDbqD2NQENFI8lFCRjIG7cvFbIGUnMnXA/viewform">새 창에서 설문 열기</a></iframe>
+          <p class="form-note">설문 제출이 완료되면 아래 버튼을 눌러 웨비나 안내 카카오톡방에 입장해 주세요.</p>
+        </div>
+        <div class="after-form">
+          <p><strong style="color:var(--yellow)">설문을 제출하셨나요?</strong><br>제출 후 안내를 받으려면 웨비나 카카오톡방에 입장해 주세요.</p>
+          <a class="button small" href="https://open.kakao.com/o/gbcZ7r0i" target="_blank" rel="noopener noreferrer">카카오톡방 입장하기 ↗</a>
+        </div>
+        <p class="review-note">구글폼은 제출 즉시 외부 링크로 자동 이동하지 않습니다. 제출 완료 화면에도 카카오톡방 주소를 안내하려면 폼의 ‘확인 메시지’에 입장 링크를 추가해 주세요.</p>
       </div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><span class="brand">WomanCore <span>Trainer Education</span></span><span>산전·산후 여성을 지도하는 트레이너를 위한 교육</span></div></footer>
-  <script>
-    // Google Form이 준비되면 이 값에 응답 URL을 넣으세요.
-    const FORM_URL = "";
-    if (FORM_URL.startsWith("https://docs.google.com/forms/")) {
-      document.querySelectorAll(".js-register").forEach((link) => {
-        link.href = FORM_URL;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.removeAttribute("aria-disabled");
-        link.removeAttribute("tabindex");
-        link.textContent = "무료 웨비나 신청하기";
-      });
-      document.querySelectorAll(".js-link-note").forEach((note) => note.hidden = true);
-    }
-  </script>
+
+  <footer class="footer">
+    <div class="wrap footer-inner"><span class="brand">WomanCore <span>Trainer Education</span></span><span>산전·산후 여성을 지도하는 트레이너를 위한 교육</span></div>
+  </footer>
+  <div class="sticky-cta">
+    <a class="button outline" href="#curriculum">커리큘럼</a>
+    <a class="button" href="#application">무료 신청하기</a>
+  </div>
 </body>
 </html>
 
