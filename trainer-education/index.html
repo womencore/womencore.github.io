@@ -88,17 +88,17 @@
     .promise-card .n { font-size: 13px; font-weight: 800; }
     .promise-card h3 { margin: 23px 0 9px; font-size: 21px; line-height: 1.35; }
     .promise-card p { margin: 0; font-size: 14px; }
-    .authority { display: grid; grid-template-columns: .95fr 1.05fr; gap: 58px; align-items: start; }
-    .coach-intro { padding: 28px; border: 1px solid #3c3c3c; background: #191919; }
-    .coach-intro h3 { margin: 10px 0 8px; font-size: 25px; }
-    .coach-intro p { margin: 0; color: #c7c7c7; font-size: 14px; }
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 23px; }
-    .stat { padding: 14px; background: #242424; }
-    .stat strong { display: block; color: var(--yellow); font-size: 22px; font-weight: 850; }
-    .stat span { display: block; color: #c2c2c2; font-size: 11px; }
-    .credentials { border-top: 1px solid #3b3b3b; }
-    .credential { display: flex; justify-content: space-between; gap: 18px; padding: 15px 0; border-bottom: 1px solid #3b3b3b; font-size: 14px; }
-    .credential b { color: var(--yellow); font-size: 12px; white-space: nowrap; }
+    .coach-intro { max-width: 850px; margin-bottom: 34px; }
+    .coach-intro h2 { margin: 12px 0 16px; font-size: clamp(34px, 5vw, 56px); line-height: 1.2; }
+    .coach-intro p { max-width: 800px; margin: 0; color: #c7c7c7; font-size: 16px; line-height: 1.9; }
+    .coach-highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 42px; }
+    .coach-highlight { padding: 19px; border: 1px solid #3c3c3c; background: #191919; }
+    .coach-highlight strong { display: block; margin-bottom: 5px; color: var(--yellow); font-size: 19px; }
+    .coach-highlight span { color: #c2c2c2; font-size: 12px; line-height: 1.6; }
+    .field-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field-photo { margin: 0; border: 1px solid #3b3b3b; background: #191919; }
+    .field-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .field-photo figcaption { padding: 12px 14px; color: #d0d0d0; font-size: 12px; }
     .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
     .review { min-width: 0; margin: 0; padding: 10px; border: 1px solid #3b3b3b; background: #191919; }
     .review img { display: block; width: 100%; height: auto; }
@@ -125,7 +125,7 @@
       .wrap { width: min(100% - 36px, 560px); }
       .topbar { height: 62px; }
       .hero { padding: 76px 0 70px; }
-      .grid-3, .persona-grid, .promise, .authority, .reviews, .benefit-grid, .agenda { grid-template-columns: 1fr; }
+      .grid-3, .persona-grid, .promise, .reviews, .benefit-grid, .agenda, .coach-highlights, .field-gallery { grid-template-columns: 1fr; }
       .copy-card { width: min(100% - 36px, 560px); }
       .section { padding: 70px 0; }
       .section-head { margin-bottom: 28px; }
@@ -227,31 +227,22 @@
     </section>
 
     <section class="section" id="coach">
-      <div class="wrap authority">
-        <div>
-          <div class="eyebrow">Instructor</div>
-          <h2 style="margin:12px 0;font-size:clamp(32px,5vw,48px);line-height:1.2">현장 경험을<br><span style="color:var(--yellow)">트레이너 교육으로</span></h2>
-          <p style="max-width:490px;color:#bdbdbd">정혜린 코치가 산후 회원 지도와 기관 교육 현장에서 쌓아 온 사례를 바탕으로, 현장에 적용할 수 있는 상담 관점을 나눕니다.</p>
-          <div class="stats">
-            <div class="stat"><strong>400회+</strong><span>1:1 코어 코칭 수업</span></div>
-            <div class="stat"><strong>4개국</strong><span>해외 수강생 지도</span></div>
-            <div class="stat"><strong>SBS</strong><span>생방송 투데이 출연</span></div>
-            <div class="stat"><strong>기관 강의</strong><span>보건소·산후조리원·대학</span></div>
-          </div>
+      <div class="wrap">
+        <div class="coach-intro">
+          <div class="eyebrow">WomanCore Founder · 현장 트레이너</div>
+          <h2>산후 여성을 전문적으로 만나 온<br><span style="color:var(--yellow)">정혜린 코치</span></h2>
+          <p>2024년 산후 여성 전문 브랜드 우먼코어를 시작해 3년째 산후 여성만을 전문적으로 지도하고 있습니다. 미국·독일·영국에 거주하는 여성 회원들과는 줌으로 수업하고, 새봄 산후조리원과 고은 여성병원 산후조리원, 송도건강생활지원센터에서는 산후운동 수업과 특강 강사로 활동했습니다. 검단 아라건강생활지원센터의 보건소 연계 특강도 진행했습니다. 지금도 트레이너이자 필라테스 강사로 현장에서 회원을 직접 지도하며, 온라인과 대면 현장에서 쌓은 사례를 교육에 담고 있습니다.</p>
         </div>
-        <div>
-          <div class="coach-intro">
-            <div class="eyebrow">WomanCore 대표</div>
-            <h3>정혜린 · 산후코어회복코치</h3>
-            <p>산후 회원의 상담과 움직임을 직접 지도해 온 경험을 바탕으로, 트레이너가 회원의 몸을 존중하며 전문성을 전달하는 방법을 교육합니다.</p>
-          </div>
-          <div class="credentials" style="margin-top:18px">
-            <div class="credential"><span>생활스포츠지도사 2급 · 보디빌딩</span><b>자격</b></div>
-            <div class="credential"><span>스포츠재활전문가 1급 · 운동처방사 1급</span><b>자격</b></div>
-            <div class="credential"><span>InCORE Method 복직근이개 회복 전문가 등록</span><b>전문 과정</b></div>
-            <div class="credential"><span>새봄여성병원 산후조리원 · 송도건강생활지원센터 강의</span><b>현장 강의</b></div>
-            <div class="credential"><span>서울디지털대학교 스포츠재활 특강</span><b>교육</b></div>
-          </div>
+        <div class="coach-highlights" aria-label="정혜린 코치의 현장 경험">
+          <div class="coach-highlight"><strong>2024년 시작 · 3년차</strong><span>산후 여성 전문 브랜드 WomanCore를 운영하며 산후 여성을 지도합니다.</span></div>
+          <div class="coach-highlight"><strong>미국 · 독일 · 영국</strong><span>세 나라에 거주하는 여성 회원과 줌 수업을 이어가고 있습니다.</span></div>
+          <div class="coach-highlight"><strong>온라인과 현장</strong><span>현재도 트레이너이자 필라테스 강사로 회원을 직접 지도합니다.</span></div>
+        </div>
+        <div class="field-gallery" aria-label="산후운동 수업과 현장 특강">
+          <figure class="field-photo"><img src="assets/field-work/postpartum-center.webp" alt="산후조리원에서 진행한 산후 회복 특강 현장" loading="lazy"><figcaption>산후조리원 산후운동 수업·특강</figcaption></figure>
+          <figure class="field-photo"><img src="assets/field-work/ara-health-center.webp" alt="아라건강생활지원센터에서 열린 산후 회복 특강 현장" loading="lazy"><figcaption>검단 아라건강생활지원센터 보건소 연계 특강</figcaption></figure>
+          <figure class="field-photo"><img src="assets/field-work/in-person-class.webp" alt="우먼코어 원데이 현장 강의에서 참여자에게 설명하는 정혜린 코치" loading="lazy"><figcaption>우먼코어 원데이 현장 강의</figcaption></figure>
+          <figure class="field-photo"><img src="assets/field-work/gangnam-one-day-poster.webp" alt="강남 원데이 산후운동 수업에서 참여자들과 움직임을 연습하는 장면" loading="lazy"><figcaption>강남 원데이 산후운동 수업 · 첨부 영상에서 발췌한 장면</figcaption></figure>
         </div>
       </div>
     </section>
