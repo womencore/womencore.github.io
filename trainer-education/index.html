@@ -55,11 +55,22 @@
     .button:hover { transform: translateY(-2px); background: #f8e96d; }
     .button.outline { background: transparent; color: var(--yellow); }
     .button.small { min-height: 46px; font-size: 13px; }
-    .copy-options { display: block; padding: 24px 0; background: #1a1a1a; border-top: 1px solid #333; border-bottom: 1px solid #333; }
-    .copy-card { width: min(1120px, calc(100% - 48px)); margin: 0 auto 12px; padding: 18px 20px; background: #202020; border-left: 3px solid var(--yellow); }
+    .copy-options { display: block; padding: 38px 0 48px; background: #1a1a1a; border-top: 1px solid #333; border-bottom: 1px solid #333; }
+    .copy-card { width: min(1120px, calc(100% - 48px)); margin: 0 auto 14px; padding: 28px; background: #202020; border: 1px solid #363636; border-left: 4px solid var(--yellow); }
     .copy-card:last-child { margin-bottom: 0; }
     .copy-card small { display: block; margin-bottom: 8px; color: var(--yellow); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .copy-card p { margin: 0; font-size: 15px; font-weight: 650; }
+    .market-card { display: grid; grid-template-columns: .9fr 1.1fr; gap: 32px; align-items: center; }
+    .market-card h2 { margin: 4px 0 12px; font-size: clamp(25px, 3.4vw, 38px); line-height: 1.25; letter-spacing: -.04em; }
+    .market-card p { color: #d0d0d0; font-size: 14px; line-height: 1.8; }
+    .birth-chart { padding: 18px 20px; border: 1px solid #3b3b3b; background: #171717; }
+    .birth-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .market-number { color: var(--yellow); font-size: clamp(28px, 4vw, 48px); font-weight: 850; letter-spacing: -.04em; line-height: 1.1; }
+    .market-number small { color: #c7c7c7; font-size: 12px; font-weight: 600; letter-spacing: 0; }
+    .market-quote { margin: 10px 0 0; color: #fff; font-size: 18px !important; font-weight: 800 !important; }
+    .chart-source { margin-top: 10px; color: #9b9b9b; font-size: 10px; line-height: 1.5; }
+    .market-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .market-copy .copy-card { width: min(1120px, calc(100% - 48px)); }
     .section { padding: 92px 0; }
     .section.light { background: var(--paper); color: var(--black); }
     .section.yellow { background: var(--yellow); color: var(--black); }
@@ -131,9 +142,12 @@
       .wrap { width: min(100% - 36px, 560px); }
       .topbar { height: 62px; }
       .hero { padding: 76px 0 70px; }
-      .grid-3, .persona-grid, .promise, .reviews, .benefit-grid, .agenda, .coach-highlights, .field-gallery, .delivery-grid { grid-template-columns: 1fr; }
+      .grid-3, .persona-grid, .promise, .reviews, .benefit-grid, .agenda, .coach-highlights, .field-gallery, .delivery-grid, .market-card, .market-copy { grid-template-columns: 1fr; }
       .copy-card { width: min(100% - 36px, 560px); }
       .section { padding: 70px 0; }
+      .copy-options { padding: 26px 0; }
+      .copy-card, .market-copy .copy-card { width: min(100% - 36px, 560px); padding: 22px; }
+      .market-card { gap: 16px; }
       .section-head { margin-bottom: 28px; }
       .agenda { gap: 28px; }
       .form-wrap { padding: 10px; margin-inline: -7px; }
@@ -171,15 +185,44 @@
       </div>
     </section>
 
-    <section class="section copy-options" aria-label="웨비나 소개 카피">
-      <div class="wrap copy-card">
-        <small>이런 고민이 있는 트레이너에게</small>
-        <p>산후 회원이 처음 왔을 때 무엇을 묻고, 무엇을 확인해야 할지 막막한가요? 첫 OT에서 필요한 질문과 판단 기준을 함께 정리합니다.</p>
-      </div>
-      <div class="wrap copy-card">
-        <small>웨비나에서 얻어갈 결과</small>
-        <p>상담에서 기능 확인, 결과 설명, 운동 제안까지 이어지는 산후 회원 OT의 핵심 흐름을 익힙니다.</p>
-      </div>
+    <section class="section copy-options" aria-label="시장 기회와 웨비나 메시지">
+      <article class="wrap copy-card market-card">
+        <div>
+          <small>02 · 시장이 있다</small>
+          <div class="market-number">218,896명 <small>2026년 1~9월 출생아</small></div>
+          <p class="market-quote">아기는 늘었는데<br>헬스장에 산후 회원은 왜 없을까요?</p>
+          <p>출산 후 운동을 조심해야 한다고 느끼는 엄마들은 익숙하고 안전하다고 느끼는 산후 필라테스를 먼저 찾기도 합니다. 트레이너에게는 아직 제대로 만날 수 있는 회원층이 열려 있습니다.</p>
+        </div>
+        <div class="birth-chart" role="img" aria-label="2026년 1월부터 9월까지 출생아 218,896명으로 전년 같은 기간 191,593명보다 14.3퍼센트 증가">
+          <svg viewBox="0 0 560 190" aria-hidden="true" focusable="false">
+            <text x="0" y="22" fill="#c7c7c7" font-size="12" font-family="sans-serif">1~9월 누적 출생아 수</text>
+            <text x="558" y="22" text-anchor="end" fill="#f1db46" font-size="13" font-weight="700" font-family="sans-serif">전년 대비 +14.3%</text>
+            <text x="0" y="73" fill="#d0d0d0" font-size="13" font-family="sans-serif">2025</text>
+            <rect x="72" y="52" width="330" height="30" rx="4" fill="#555" />
+            <text x="414" y="73" fill="#fff" font-size="14" font-weight="700" font-family="sans-serif">191,593명</text>
+            <text x="0" y="128" fill="#d0d0d0" font-size="13" font-family="sans-serif">2026</text>
+            <rect x="72" y="107" width="377" height="30" rx="4" fill="#f1db46" />
+            <text x="461" y="128" fill="#f1db46" font-size="14" font-weight="700" font-family="sans-serif">218,896명</text>
+            <line x1="72" y1="157" x2="449" y2="157" stroke="#555" stroke-width="1" />
+            <text x="72" y="178" fill="#9b9b9b" font-size="10" font-family="sans-serif">0</text>
+            <text x="449" y="178" text-anchor="end" fill="#9b9b9b" font-size="10" font-family="sans-serif">약 22만 명</text>
+          </svg>
+          <div class="chart-source">2026년 1~9월 218,896명 · 2025년 같은 기간 191,593명 · 국가데이터처 「2026년 9월 인구동향」</div>
+        </div>
+      </article>
+      <article class="wrap copy-card">
+        <small>03 · 그 시장은 트레이너의 영역이다</small>
+        <div class="market-copy">
+          <div>
+            <h2>회원 한 명이<br>아쉬운 요즘</h2>
+            <p class="market-quote">엄마들에게 필요한 건<br>근력 운동. 그건 트레이너의 영역이에요.</p>
+          </div>
+          <div>
+            <p>아이를 안고, 들고, 업는 육아에는 매일 반복해서 힘을 쓰는 순간이 많습니다. 산후 회원의 회복 상태와 일상에 맞춘 근력 운동을 제안할 수 있다면, 상담은 신뢰와 등록으로 이어질 수 있습니다.</p>
+            <p><strong>산후 회원을 자신 있게 상담하고 등록으로 이어 가는 법, 90분 안에 정리해 드려요.</strong></p>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="section light" id="who">
@@ -240,9 +283,9 @@
           <p>2024년 산후 여성 전문 브랜드 우먼코어를 시작해 3년째 산후 여성만을 전문적으로 지도하고 있습니다. 미국·독일·영국에 거주하는 여성 회원들과 줌으로 수업하고, 국내에서도 대전·대구·울산·서울·인천 등 여러 지역의 엄마들을 코칭해 왔습니다. 새봄 산후조리원과 고은 여성병원 산후조리원, 송도건강생활지원센터에서는 산후운동 수업과 특강 강사로 활동했고, 검단 아라건강생활지원센터의 보건소 연계 특강도 진행했습니다. 지금도 트레이너이자 필라테스 강사로 현장에서 회원을 직접 지도하며, 온라인과 대면 현장에서 쌓은 사례를 교육에 담고 있습니다.</p>
         </div>
         <div class="coach-highlights" aria-label="정혜린 코치의 현장 경험">
-          <div class="coach-highlight"><strong>2024년 시작 · 3년차</strong><span>산후 여성 전문 브랜드 WomanCore를 운영하며 산후 여성을 지도합니다.</span></div>
-          <div class="coach-highlight"><strong>미국 · 독일 · 영국</strong><span>세 나라에 거주하는 여성 회원과 줌 수업을 이어가고 있습니다.</span></div>
-          <div class="coach-highlight"><strong>온라인과 현장</strong><span>현재도 트레이너이자 필라테스 강사로 회원을 직접 지도합니다.</span></div>
+          <div class="coach-highlight"><strong>2024년 시작 · 3년차</strong><span>산후 여성 전문 브랜드 WomanCore를 운영하며 산후 여성만을 집중 지도합니다.</span></div>
+          <div class="coach-highlight"><strong>미국 · 독일 · 영국</strong><span>세 나라와 국내 대전·대구·울산·서울·인천 등 여러 지역의 엄마들을 코칭했습니다.</span></div>
+          <div class="coach-highlight"><strong>온라인과 현장</strong><span>산후조리원·건강생활지원센터 특강과 산후운동 수업, 현재 트레이너·필라테스 강사 활동을 이어갑니다.</span></div>
         </div>
         <div class="field-gallery" aria-label="산후운동 수업과 현장 특강">
           <figure class="field-photo"><img src="assets/field-work/postpartum-center.webp" alt="산후조리원에서 진행한 산후 회복 특강 현장" loading="lazy"><figcaption>산후조리원 산후운동 수업·특강</figcaption></figure>
