@@ -55,8 +55,9 @@
     .button:hover { transform: translateY(-2px); background: #f8e96d; }
     .button.outline { background: transparent; color: var(--yellow); }
     .button.small { min-height: 46px; font-size: 13px; }
-    .copy-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 24px 0; background: #1a1a1a; border-top: 1px solid #333; border-bottom: 1px solid #333; }
-    .copy-card { padding: 18px 20px; background: #202020; border-left: 3px solid var(--yellow); }
+    .copy-options { display: block; padding: 24px 0; background: #1a1a1a; border-top: 1px solid #333; border-bottom: 1px solid #333; }
+    .copy-card { width: min(1120px, calc(100% - 48px)); margin: 0 auto 12px; padding: 18px 20px; background: #202020; border-left: 3px solid var(--yellow); }
+    .copy-card:last-child { margin-bottom: 0; }
     .copy-card small { display: block; margin-bottom: 8px; color: var(--yellow); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
     .copy-card p { margin: 0; font-size: 15px; font-weight: 650; }
     .section { padding: 92px 0; }
@@ -125,7 +126,8 @@
       .wrap { width: min(100% - 36px, 560px); }
       .topbar { height: 62px; }
       .hero { padding: 76px 0 70px; }
-      .copy-options, .grid-3, .persona-grid, .promise, .authority, .reviews, .benefit-grid, .agenda { grid-template-columns: 1fr; }
+      .grid-3, .persona-grid, .promise, .authority, .reviews, .benefit-grid, .agenda { grid-template-columns: 1fr; }
+      .copy-card { width: min(100% - 36px, 560px); }
       .section { padding: 70px 0; }
       .section-head { margin-bottom: 28px; }
       .agenda { gap: 28px; }
