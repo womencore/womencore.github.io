@@ -15,6 +15,25 @@
   <url>
     <loc>https://womencore.github.io/husband/</loc>
     <lastmod>2026-11-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://womencore.github.io/husband/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://womencore.github.io/en/husband/"/>
   </url>
-  <url><loc>https://womencore.github.io/classes/</loc></url>
+  <url>
+    <loc>https://womencore.github.io/en/husband/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://womencore.github.io/husband/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://womencore.github.io/en/husband/"/>
+  </url>
+  <url>
+    <loc>https://womencore.github.io/classes/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://womencore.github.io/classes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://womencore.github.io/en/classes/"/>
+  </url>
+  <url>
+    <loc>https://womencore.github.io/en/classes/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://womencore.github.io/classes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://womencore.github.io/en/classes/"/>
+  </url>
 </urlset>
