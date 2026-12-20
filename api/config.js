@@ -1,11 +1,17 @@
-import { PRODUCTS, CURRENCY } from '../lib/products.js';
-import { isLive } from '../lib/paypal.js';
+import { PRODUCTS, CURRENCY, FILES } from '../lib/products.js';
+import { isLive, keys } from '../lib/paypal.js';
 import { json } from '../lib/http.js';
 
 // 화면에 보여도 되는 값만 내보내요 (Client ID는 공개용, Secret은 절대 넣지 않기).
-export function GET() {
+export async function GET(request) {
+  // 테스트 환경에서만: 저장소에 PDF 3개가 맞는 이름으로 있는지 확인 (?check)
+  if (!isLive() && request && new URL(request.url).searchParams.has('check')) {
+    const { head } = await import('@vercel/blob');
+    const found = await Promise.all(Object.values(FILES).map(async ({ file }) => [file, await head(file).then((b) => b.size, (e) => e.name)]));
+    return json({ files: Object.fromEntries(found) });
+  }
   return json({
-    clientId: process.env.PAYPAL_CLIENT_ID?.trim() || null,
+    clientId: keys().id || null,
     live: isLive(),
     currency: CURRENCY,
     prices: Object.fromEntries(Object.entries(PRODUCTS).map(([k, p]) => [k, p.price])),

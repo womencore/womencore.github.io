@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { keys } from '../lib/paypal.js';
 import assert from 'node:assert/strict';
 Object.assign(process.env, { PAYPAL_CLIENT_ID: 'id', PAYPAL_CLIENT_SECRET: 'sec' });
 const ID = '5O190127TN364715T';
@@ -24,7 +25,7 @@ test.beforeEach(() => { status = 'COMPLETED'; decline = false; });
 
 test('buy bundle and download 3 files', async () => {
   assert.equal((await (await post(order, { sku: 'bundle', price: '0.01' })).json()).id, ID);
-  assert.equal(orders[ID].purchase_units[0].amount.value, '29.00');
+  assert.equal(orders[ID].purchase_units[0].amount.value, '35.00');
   const r = await (await post(capture, { orderId: ID })).json();
   assert.equal(r.links.length, 3);
   for (const l of r.links) { const d = await dl(l.url); assert.equal(d.status, 200); assert.match(await d.text(), /^%PDF/); }
@@ -55,5 +56,13 @@ test('recover needs matching email', async () => {
 test('bad input', async () => {
   for (const sku of ['nope', 'constructor', undefined]) assert.equal((await post(order, { sku })).status, 400);
   assert.equal((await post(capture, { orderId: '../x' })).status, 400);
-  assert.ok(!JSON.stringify(await config.GET().json()).includes('sec'));
+  assert.ok(!JSON.stringify(await (await config.GET()).json()).includes('sec'));
+});
+test('live mode uses only the live keys', () => {
+  process.env.PAYPAL_ENV = 'live';
+  assert.deepEqual(keys(), { id: undefined, secret: undefined });
+  Object.assign(process.env, { PAYPAL_LIVE_CLIENT_ID: ' L ', PAYPAL_LIVE_CLIENT_SECRET: 'LS' });
+  assert.deepEqual(keys(), { id: 'L', secret: 'LS' });
+  delete process.env.PAYPAL_ENV;
+  assert.deepEqual(keys(), { id: 'id', secret: 'sec' });
 });
