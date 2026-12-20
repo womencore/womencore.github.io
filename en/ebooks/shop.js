@@ -76,10 +76,15 @@
     document.querySelectorAll('[data-price]').forEach(function (el) { el.textContent = String(c.prices[el.dataset.price]).replace(/\.00$/, ''); });
     $('#test-bar').hidden = c.live;
     if (!c.clientId) { msg.textContent = 'Checkout opens soon.'; return; }
+    load(c, true);
+  }).catch(function () { msg.textContent = 'Checkout isn’t available right now. Please try again later.'; });
+
+  // 페이팔 화면이 한 번에 안 불러와질 때가 있어서 한 번 더 시도해요.
+  function load(c, retry) {
     var s = document.createElement('script');
     s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(c.clientId) + '&currency=' + c.currency + '&intent=capture&components=buttons&locale=en_US';
     s.onload = buttons;
-    s.onerror = function () { msg.textContent = 'Payment options didn’t load. Refresh the page, or turn off your ad blocker.'; };
+    s.onerror = function () { if (retry) return setTimeout(function () { load(c, false); }, 1500); msg.textContent = 'Payment options didn’t load. Refresh the page, or turn off your ad blocker.'; };
     document.head.appendChild(s);
-  }).catch(function () { msg.textContent = 'Checkout isn’t available right now. Please try again later.'; });
+  }
 })();

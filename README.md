@@ -32,6 +32,6 @@ GitHub Actions가 매일 아침 인스타그램·유튜브(·네이버 블로그
 - 버셀 환경변수: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET (버셀 설정 화면에 직접 입력, 저장소에 올리지 않기)
 - 실제 판매용 키: PAYPAL_LIVE_CLIENT_ID, PAYPAL_LIVE_CLIENT_SECRET (Production에만)
 - 환불 확인: 비공개 Blob의 downloads/주문번호/ 폴더가 있으면 이미 내려받은 주문
-- 진짜 판매 시작: PAYPAL_ENV=live 추가 + 비공개 Blob에 PDF 3개 올리기 + en/ebooks/index.html의 noindex 해제
+- 판매 중 (2026-12-20~). 멈추려면 버셀에서 PAYPAL_ENV를 지우고 다시 배포. 시작 조건: PAYPAL_ENV=live + 비공개 Blob에 PDF 3개 올리기 + en/ebooks/index.html의 noindex 해제
 - 전자책 PDF는 이 저장소(공개)에 절대 올리지 않기
 - 점검: npm test
