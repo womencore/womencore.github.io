@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Sitemap: https://womencore.github.io/sitemap.xml
 Sitemap: https://womencore.github.io/sitemap.txt
+Sitemap: https://womencore-shop.vercel.app/sitemap-shop.xml

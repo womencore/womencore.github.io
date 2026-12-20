@@ -28,7 +28,7 @@ GitHub Actions가 매일 아침 인스타그램·유튜브(·네이버 블로그
 ※ .github 폴더가 업로드되지 않았다면: Add file → Create new file → 이름에 .github/workflows/update-feed.yml 입력 후 내용 붙여 넣기
 
 ## 영어 전자책 판매 (en/ebooks, 버셀에서만 작동)
-- 가격: lib/products.js 한 곳에서 바꾸기
+- 가격: lib/products.js에서 바꾸고, en/ebooks/index.html의 표시 가격과 검색용 정보(ld+json)도 맞추기 (npm test가 확인)
 - 버셀 환경변수: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET (버셀 설정 화면에 직접 입력, 저장소에 올리지 않기)
 - 실제 판매용 키: PAYPAL_LIVE_CLIENT_ID, PAYPAL_LIVE_CLIENT_SECRET (Production에만)
 - 환불 확인: 비공개 Blob의 downloads/주문번호/ 폴더가 있으면 이미 내려받은 주문

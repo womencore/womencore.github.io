@@ -66,3 +66,12 @@ test('live mode uses only the live keys', () => {
   delete process.env.PAYPAL_ENV;
   assert.deepEqual(keys(), { id: 'id', secret: 'sec' });
 });
+test('page and search data show the same prices as the server', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { PRODUCTS } = await import('../lib/products.js');
+  const html = readFileSync(new URL('../en/ebooks/index.html', import.meta.url), 'utf8');
+  for (const [k, p] of Object.entries(PRODUCTS))
+    for (const m of html.matchAll(new RegExp(`data-price="${k}">([^<]+)<`, 'g'))) assert.equal(Number(m[1]), Number(p.price));
+  const ld = JSON.parse(html.match(/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.deepEqual(ld['@graph'].map((x) => x.offers.price), ['three-kids', 'six-weeks', 'husband'].map((k) => PRODUCTS[k].price));
+});
