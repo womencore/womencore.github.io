@@ -30,7 +30,7 @@ export async function GET(request) {
     const file = await get(FILES[key].file, { access: 'private' });
     if (file?.statusCode !== 200) {
       console.error('shop: PDF missing in Blob store', FILES[key].file);
-      return text('We could not open the file. Please message us on KakaoTalk: pf.kakao.com/_NVxkxcj', 500);
+      return text('We could not open the file. Please email us: apsnd11@gmail.com', 500);
     }
     // 환불 기준(내려받기 전인지)을 확인할 수 있게 처음 내려받은 시각을 남겨요. 실패해도 다운로드는 그대로 돼요.
     await put(`downloads/${orderId}/${key}.txt`, new Date().toISOString(), { access: 'private', addRandomSuffix: false, allowOverwrite: false }).catch(() => {});
