@@ -1,4 +1,4 @@
-import { captureOrder, paidProduct, validOrderId } from '../lib/paypal.js';
+import { captureOrder, getOrder, paidProduct, validOrderId } from '../lib/paypal.js';
 import { downloadLinks } from '../lib/links.js';
 import { json, readBody, fail } from '../lib/http.js';
 
@@ -6,6 +6,8 @@ export async function POST(request) {
   const { orderId } = await readBody(request);
   if (!validOrderId(orderId)) return json({ error: 'bad order' }, 400);
   try {
+    const before = await getOrder(orderId);
+    if (before?.purchase_units?.[0]?.custom_id === 'core-reset-7day') return json({ error: 'use course checkout' }, 400);
     const r = paidProduct(await captureOrder(orderId));
     if (r.state !== 'paid') return json({ state: r.state, orderId });
     return json({ state: 'paid', orderId, links: downloadLinks(orderId, r.product.files) });

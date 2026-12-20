@@ -35,3 +35,13 @@ GitHub Actions가 매일 아침 인스타그램·유튜브(·네이버 블로그
 - 판매 중 (2026-12-20~). 멈추려면 버셀에서 PAYPAL_ENV를 지우고 다시 배포. 시작 조건: PAYPAL_ENV=live + 비공개 Blob에 PDF 3개 올리기 + en/ebooks/index.html의 noindex 해제
 - 전자책 PDF는 이 저장소(공개)에 절대 올리지 않기
 - 점검: npm test
+
+## English 7-Day Core Reset course
+- Sales: `/en/courses/7-day-core-reset/`; classroom: `/en/classroom/7-day-core-reset/`.
+- 19 lessons; Korean audio, English caption selection. Practice and lesson progress is local to the learner's device.
+- Course checkout uses a separate SKU and server endpoint. It must never issue e-book download links.
+- Set `COURSE_CORE_RESET_PRICE=69.00` and `COURSE_CORE_RESET_ACCESS_DAYS=365` in the production Vercel environment. The sandbox defaults are USD 69 and 365 days.
+- Set `COURSE_CORE_RESET_VIDEO_IDS` as a **server-only, sensitive** environment variable in production, using 19 comma-separated YouTube IDs in curriculum order. Do not commit video IDs or log them.
+- Keep live course payment disabled until the merchant tests payment and access recovery, confirms lesson mapping/captions, and approves launch. Setting PayPal live for the e-book shop alone leaves this course checkout in sandbox mode. Course launch also requires `COURSE_CORE_RESET_LIVE_ENABLE=true`, the two approved terms, valid video list, and valid live PayPal credentials. Sandbox payments never unlock real video IDs.
+- The learner receives a time-limited classroom token after payment; a new token can be recovered with the PayPal order number and payment email while the order is completed and within the access period. The current implementation relies on continued PayPal order lookup; before a live customer launch, verify real-order retrieval and consider durable account/entitlement storage for long-term support. YouTube unlisted videos are not DRM-protected once their URLs are known.
+- Run `npm test` for mocked checkout, token separation, entitlement checks and expired/refunded access.
