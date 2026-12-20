@@ -45,3 +45,11 @@ GitHub Actions가 매일 아침 인스타그램·유튜브(·네이버 블로그
 - Keep live course payment disabled until the merchant tests payment and access recovery, confirms lesson mapping/captions, and approves launch. Setting PayPal live for the e-book shop alone leaves this course checkout in sandbox mode. Course launch also requires `COURSE_CORE_RESET_LIVE_ENABLE=true`, the two approved terms, valid video list, and valid live PayPal credentials. Sandbox payments never unlock real video IDs.
 - The learner receives a time-limited classroom token after payment; a new token can be recovered with the PayPal order number and payment email while the order is completed and within the access period. The current implementation relies on continued PayPal order lookup; before a live customer launch, verify real-order retrieval and consider durable account/entitlement storage for long-term support. YouTube unlisted videos are not DRM-protected once their URLs are known.
 - Run `npm test` for mocked checkout, token separation, entitlement checks and expired/refunded access.
+
+## English Core Reset Block
+- Sales: `/en/courses/core-reset-block/`; classroom: `/en/classroom/core-reset-block/`.
+- Two orientation videos, an OT equipment/self-check guide, and eight weekly videos (explanation + workout for each week).
+- Approved purchase terms: USD 119; 365 days. `COURSE_BLOCK_PRICE=119.00`, `COURSE_BLOCK_ACCESS_DAYS=365`.
+- `COURSE_BLOCK_VIDEO_IDS` is a sensitive production-only environment variable with ten IDs in the verified curriculum order. Never commit IDs to this public repo.
+- English captions are in preparation. Never set `COURSE_BLOCK_CAPTIONS_READY=true` or `COURSE_BLOCK_LIVE_ENABLE=true` without verifying the captions, video mapping, and checkout. Both flags and PayPal live mode are required for real Block sales; until then it remains sandbox and does not return video IDs.
+- Course refunds/expiry, SKU and token-purpose checks are tested independently of the 7-Day Core Reset and e-book checkout. The OT guide has no public health-data posting requirement.

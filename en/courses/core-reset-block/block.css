@@ -1,0 +1,5 @@
+.course-hero h1{font-size:clamp(42px,5.1vw,65px);line-height:1.13}
+.block-summary{padding:0 23px 20px 121px;color:var(--ink-2);font-size:15px}
+.block-summary p{margin-bottom:10px}.block-summary .module-types{color:#675a0b;font-size:12px;font-weight:700}
+@media(max-width:800px){.course-hero h1{font-size:clamp(38px,9vw,58px)}}
+@media(max-width:420px){.block-summary{padding-left:23px}}

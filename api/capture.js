@@ -7,7 +7,7 @@ export async function POST(request) {
   if (!validOrderId(orderId)) return json({ error: 'bad order' }, 400);
   try {
     const before = await getOrder(orderId);
-    if (before?.purchase_units?.[0]?.custom_id === 'core-reset-7day') return json({ error: 'use course checkout' }, 400);
+    if (['core-reset-7day','core-reset-block'].includes(before?.purchase_units?.[0]?.custom_id)) return json({ error: 'use course checkout' }, 400);
     const r = paidProduct(await captureOrder(orderId));
     if (r.state !== 'paid') return json({ state: r.state, orderId });
     return json({ state: 'paid', orderId, links: downloadLinks(orderId, r.product.files) });

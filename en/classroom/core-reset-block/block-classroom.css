@@ -1,0 +1,15 @@
+.block-player{background:#222;min-height:180px}.block-player p{max-width:350px;margin:6px auto 0}
+.locked .btn{margin:22px 0 12px}
+.week-focus{margin-top:20px;background:#faf8ed;border-left:4px solid var(--yellow);padding:16px;border-radius:4px}
+.week-focus strong{font-size:13px;color:#756300;display:block;margin-bottom:3px}
+.block-week-title{display:block;font-size:14px;font-weight:700}
+.block-week-label{font-size:11px;color:#666;display:block;margin-bottom:4px}
+.block-week-row{padding:17px 16px;border-bottom:1px solid #e7e7e7}
+.guide-entry{padding:15px}.guide-entry .btn{width:100%;font-size:12px;padding:12px}
+.block-guide{background:white;border:1px solid #e2e2dc;border-radius:18px;padding:28px;margin-top:24px;scroll-margin-top:85px}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.guide-head .btn{font-size:12px;padding:9px 15px}
+.block-guide>p{margin:0 0 15px;color:#444}.block-guide>h3{margin-top:22px}
+.equipment-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.equipment-grid article{border:1px solid #ddd;border-top:4px solid var(--yellow);border-radius:8px;padding:16px}
+.equipment-grid h3{font-size:16px;line-height:1.4;margin:0 0 7px}.equipment-grid p{font-size:13px;color:#555}
+@media(max-width:800px){.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.block-guide{padding:20px}}
