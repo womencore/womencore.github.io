@@ -1,0 +1,5 @@
+node_modules/
+.vercel/
+.env*
+# 판매용 전자책 PDF는 절대 이 저장소(공개)에 올리지 않기
+*.pdf

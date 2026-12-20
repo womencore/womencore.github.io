@@ -26,3 +26,10 @@ GitHub Actions가 매일 아침 인스타그램·유튜브(·네이버 블로그
 3. 네이버 블로그를 쓰면 같은 파일 NAVER_BLOG_ID에 블로그 아이디 넣기
 4. GitHub 저장소 Actions 탭 → 'SNS 피드 업데이트' → Run workflow 로 바로 한 번 실행
 ※ .github 폴더가 업로드되지 않았다면: Add file → Create new file → 이름에 .github/workflows/update-feed.yml 입력 후 내용 붙여 넣기
+
+## 영어 전자책 판매 (en/ebooks, 버셀에서만 작동)
+- 가격: lib/products.js 한 곳에서 바꾸기
+- 버셀 환경변수: PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET (버셀 설정 화면에 직접 입력, 저장소에 올리지 않기)
+- 진짜 판매 시작: PAYPAL_ENV=live 추가 + 비공개 Blob에 PDF 3개 올리기 + en/ebooks/index.html의 noindex 해제
+- 전자책 PDF는 이 저장소(공개)에 절대 올리지 않기
+- 점검: npm test

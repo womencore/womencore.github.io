@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postpartum Recovery E-books in English | WomenCore</title>
+<meta name="description" content="English PDF e-books by postpartum core coach Hyerin Jung: a 7-day core routine, a guide to your first 6 weeks after birth, and a guide for husbands.">
+<!-- 판매 시작할 때 아래 noindex를 index,follow로 바꾸기 -->
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="shop.css">
+<script defer src="../../assets/site.js"></script>
+<script defer src="shop.js"></script>
+</head>
+<body>
+<p class="test-bar" id="test-bar" hidden>TEST MODE · No real money is charged, and downloads are sample files.</p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="WomenCore home"><img src="../../assets/logo.jpg" alt="WomenCore logo"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="../#about">Diastasis recti</a>
+      <a href="../#check">Self-check</a>
+      <a href="../#program">Programs</a>
+      <a href="../classes/">Online courses</a>
+      <a href="./" aria-current="page">E-books</a>
+      <a href="../#coach">Coach</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="shop-hero">
+    <div class="wrap">
+      <h1>Three kinds of help for the months after birth</h1>
+      <p>English PDF e-books by Hyerin Jung, a postpartum core coach in Korea. Pay with PayPal or a card and download right away.</p>
+    </div>
+  </section>
+
+  <section class="books" aria-label="E-books">
+    <div class="wrap">
+      <article class="book">
+        <img src="three-kids.webp" width="640" height="908" alt="Cover of Three Kids and a Flat Belly">
+        <div>
+          <h2>Three Kids and a Flat Belly</h2>
+          <p class="who">For moms whose belly still sticks out months or years after birth</p>
+          <p>Find out which of five belly types is closest to yours, then follow a 7-day routine of 10–15 minutes a day with photos and illustrations for each exercise. It also shows you how to check for diastasis recti yourself, and when to look for more help.</p>
+          <p class="spec">PDF, 36 pages</p>
+          <button class="btn btn-primary" data-buy="three-kids">Buy for $<span data-price="three-kids">19</span></button>
+        </div>
+      </article>
+      <article class="book">
+        <img src="six-weeks.webp" width="543" height="768" alt="Cover of Natural Recovery: Your First 6 Weeks">
+        <div>
+          <h2>Natural Recovery: Your First 6 Weeks</h2>
+          <p class="who">For moms who are home with a newborn and unsure what’s safe to do</p>
+          <p>See what your body is doing in weeks 1–2, 3–4 and 5–6, with what to do and what to leave for later at each stage. You also get a simple guide to eating after birth, and ways to lift, stand up and hold your baby with less pressure on your belly.</p>
+          <p class="spec">PDF, 24 pages</p>
+          <button class="btn btn-primary" data-buy="six-weeks">Buy for $<span data-price="six-weeks">14</span></button>
+        </div>
+      </article>
+      <article class="book">
+        <img src="husband.webp" width="640" height="906" alt="Cover of A Postpartum Guide for Husbands">
+        <div>
+          <h2>A Postpartum Guide for Husbands</h2>
+          <p class="who">For partners who want to help but don’t know what to do or say</p>
+          <p>Why her body changed, what to take off her hands, what to say and what to hold back, and the warning signs that mean it’s time for medical care. There’s a one-page checklist to put on the fridge.</p>
+          <p class="spec">PDF, 10 pages</p>
+          <button class="btn btn-primary" data-buy="husband">Buy for $<span data-price="husband">9</span></button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="checkout bg-yellow" id="checkout">
+    <div class="wrap">
+      <div id="pay">
+        <h2>Choose and pay</h2>
+        <fieldset>
+          <legend class="sr-only">Which e-book would you like?</legend>
+          <label><input type="radio" name="sku" value="bundle" checked><span><b>All three e-books</b><i>For the whole recovery, as a couple</i></span><strong>$<span data-price="bundle">29</span></strong></label>
+          <label><input type="radio" name="sku" value="three-kids"><span><b>Three Kids and a Flat Belly</b></span><strong>$<span data-price="three-kids">19</span></strong></label>
+          <label><input type="radio" name="sku" value="six-weeks"><span><b>Natural Recovery: Your First 6 Weeks</b></span><strong>$<span data-price="six-weeks">14</span></strong></label>
+          <label><input type="radio" name="sku" value="husband"><span><b>A Postpartum Guide for Husbands</b></span><strong>$<span data-price="husband">9</span></strong></label>
+        </fieldset>
+        <div id="paypal-buttons"></div>
+        <p class="msg" id="pay-msg" role="status">Loading payment options…</p>
+      </div>
+      <div id="done" hidden tabindex="-1">
+        <h2>Thank you! Your files are ready</h2>
+        <div id="links" class="links"></div>
+        <p>Save the files to your phone or computer. These links work for 7 days.</p>
+        <p>Your order number is <b id="order-no"></b>. Keep it: with your PayPal email, it gets you a new link any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <details id="again">
+        <summary>Already bought? Get your download link again</summary>
+        <form id="recover">
+          <label>Order number<input name="orderId" required autocomplete="off"></label>
+          <label>Email on your PayPal payment<input name="email" type="email" required autocomplete="email"></label>
+          <button class="btn btn-primary">Get my link</button>
+          <p class="msg" role="status"></p>
+        </form>
+      </details>
+      <details><summary>Are the e-books in English?</summary><p>Yes, all three are in English. The video classes and 1:1 sessions mentioned inside are taught in Korean. For a 1:1 session we can use Zoom’s translated captions.</p></details>
+      <details><summary>What if something goes wrong with my order?</summary><p>If your file won’t open or you paid twice, message us on <a data-link="kakao" href="#">KakaoTalk</a> with your order number and we’ll fix it or refund you.</p></details>
+      <details><summary>Is this medical advice?</summary><p>No. These e-books are general education and don’t replace care from your doctor or midwife. Please have your postpartum checkup before you start exercising. Heavy bleeding, fever, chest pain, trouble breathing, a severe headache, or swelling in one leg needs medical care right away.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div><img src="../../assets/logo.jpg" alt="WomenCore"><p>© WomenCore. For your personal use only. Please don’t share or resell the files.</p></div>
+    <div>
+      <a href="https://www.instagram.com/womencore_/" target="_blank" rel="noopener">Instagram</a>
+      <a data-link="kakao" href="#">KakaoTalk</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
