@@ -1,7 +1,7 @@
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var msg = $('#pay-msg');
-  var CONTACT = 'Please message us on KakaoTalk: pf.kakao.com/_NVxkxcj';
+  var CONTACT = 'Please email us: apsnd11@gmail.com';
 
   function api(path, body) {
     return fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {})
