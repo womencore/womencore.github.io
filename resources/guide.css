@@ -1,0 +1,100 @@
+/* Free WOMENCORE guide: approved PDF palette, responsive reading and A4 print. */
+.guide-page{--guide-cream:#f5eee1;--guide-olive:#6e7357;--guide-ink:#2b2b28;--guide-rule:#d8d6c8;background:#faf9f4;color:var(--guide-ink);font-family:"Noto Sans KR",system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;line-height:1.65;word-break:keep-all}
+.guide-page :where(h1,h2,h3,p,figure){margin:0}
+.guide-page a:focus-visible{outline:3px solid #8d6f13;outline-offset:4px}
+.guide-header{background:#fff;border-bottom:1px solid #e5e3da}
+.guide-header>div{display:flex;justify-content:space-between;align-items:center;max-width:1040px;margin:auto;padding:13px 24px;gap:20px}
+.guide-logo{display:flex;align-items:center;text-decoration:none}
+.guide-logo img{width:auto;max-width:130px;height:30px;object-fit:contain}
+.guide-header nav{display:flex;align-items:center;gap:17px}
+.guide-header nav a{font-size:14px;font-weight:700;text-decoration:none}
+.guide-header .language{background:#f1db46;border:1.5px solid #111;padding:6px 13px;border-radius:100px}
+.guide-main{width:min(100% - 32px,800px);margin:30px auto 60px}
+.guide-cover{background:var(--guide-cream);border:1px solid var(--guide-rule);padding:clamp(24px,5vw,54px);border-radius:20px;overflow:hidden;position:relative}
+.cover-brand{color:var(--guide-olive);font-weight:800;font-size:13px;letter-spacing:.07em;margin-bottom:46px}
+.cover-copy{position:relative;z-index:1}
+.guide-kicker{color:var(--guide-olive);font-weight:800;font-size:15px;margin-bottom:10px!important}
+.guide-cover h1{font-size:clamp(31px,6vw,52px);font-weight:900;letter-spacing:-.04em;line-height:1.18;max-width:680px}
+.guide-subtitle{font-size:clamp(15px,2.5vw,20px);font-weight:750;color:var(--guide-olive);margin-top:22px!important}
+.guide-intro{margin-top:8px!important;font-size:17px}
+.download-line{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:25px 0 0}
+.download-line span{color:#5b5e51;font-size:13px}
+.guide-button{display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:9px;border:1.5px solid var(--guide-olive);font-weight:800;font-size:15px;text-decoration:none;line-height:1.4;padding:13px 18px;text-align:center;max-width:100%;min-height:46px}
+.guide-button.primary{background:var(--guide-olive);color:#fff}
+.guide-button.secondary{background:#fff;color:#383b2c}
+.guide-button:hover{filter:brightness(.92)}
+.cover-watermark{font-size:clamp(26px,6vw,58px);letter-spacing:.02em;color:#a6a791;font-weight:900;text-align:center;line-height:1;margin-top:40px;opacity:.72}
+.cover-author{font-size:13px;font-weight:700;color:var(--guide-olive);margin-top:25px!important}
+.guide-toc{margin:25px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;background:white;padding:20px 24px;border:1px solid var(--guide-rule);border-radius:13px}
+.guide-toc h2{grid-column:1/-1;font-size:15px;color:var(--guide-olive);margin-bottom:5px}
+.guide-toc a{text-decoration:none;line-height:1.5;font-size:14px;font-weight:650;padding:7px 0;border-bottom:1px solid #ebe9df}
+.guide-toc a:hover{text-decoration:underline}
+.guide-article{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e6e4d9}
+.guide-section{padding:34px clamp(19px,5vw,42px) 38px;scroll-margin-top:16px;border-bottom:1px solid var(--guide-rule);position:relative}
+.guide-section:last-child{border-bottom:0}
+.section-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px}
+.section-number{background:var(--guide-olive);color:#fff;font-size:14px;font-weight:800;border-radius:6px;padding:5px 8px;line-height:1.6;flex-shrink:0;margin-top:2px}
+.section-heading h2{font-size:clamp(23px,4.4vw,31px);line-height:1.3;font-weight:850;letter-spacing:-.027em}
+.guide-section h3{font-size:clamp(16px,3vw,19px);color:var(--guide-olive);font-weight:800;margin:17px 0 8px;line-height:1.45}
+.guide-section p{font-size:16px;line-height:1.75;margin:11px 0 13px}
+.guide-section .visual{margin:14px auto;max-width:640px;background:#f8f4ea;overflow:hidden;border-radius:7px}
+.guide-section .visual img{width:100%;height:auto;display:block}
+.labels{display:grid;gap:5px;padding:8px 6px;font-size:12px;font-weight:700;text-align:center;line-height:1.4;color:#30312b}
+.labels-2{grid-template-columns:repeat(2,minmax(0,1fr))}.labels-3{grid-template-columns:repeat(3,minmax(0,1fr))}.labels-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.callout{padding:14px 17px;background:var(--guide-cream);border-left:4px solid var(--guide-olive);border-radius:5px;margin:17px 0;line-height:1.65;font-size:16px}
+.guide-section .note{color:#62664f;font-size:12.5px;line-height:1.55}
+.guide-section .caution{font-weight:700;color:#a1372a}
+.course-links{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.text-link{text-underline-offset:3px;color:#50563d;overflow-wrap:anywhere}
+.references{font-size:12px;color:#62664f;border-top:1px solid var(--guide-rule);margin-top:17px;padding-top:11px}
+.guide-section .references p{font-size:12px;margin:3px 0}
+.guide-end{background:var(--guide-cream);border:1px solid var(--guide-rule);border-radius:14px;margin-top:24px;padding:26px;text-align:center}
+.guide-end h2{font-size:19px;margin-bottom:12px;font-weight:800}
+.guide-footer{max-width:800px;margin:auto;padding:10px 24px 30px;color:#62664f;font-size:13px;text-align:center}
+.guide-footer a{font-weight:700}
+.print-top,.print-bottom{display:none}
+@media(max-width:530px){
+ .guide-main{width:calc(100% - 22px);margin-top:16px}
+ .guide-toc{grid-template-columns:1fr;padding:17px 20px}
+ .guide-section .visual{margin-left:-3px;margin-right:-3px}
+ .labels{font-size:10.5px;padding:7px 3px;gap:3px}
+ .labels-5{font-size:9px;word-break:normal}
+ .course-links{display:grid;grid-template-columns:1fr}
+ .cover-brand{margin-bottom:30px}
+ .cover-watermark{margin-top:30px}
+}
+@page{size:A4;margin:0}
+@media print{
+ html,body{margin:0!important;width:210mm!important;background:#fff!important}
+ .guide-page{background:white;font-family:"DejaVu Sans",Arial,sans-serif;word-break:normal;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .guide-header,.guide-toc,.guide-end,.guide-footer,.download-line{display:none!important}
+ .guide-main{width:210mm;max-width:none;margin:0}
+ .guide-cover,.guide-section{width:210mm;height:297mm;break-after:page;page-break-after:always;border:0;border-radius:0;margin:0;padding:16mm 15mm 18mm;background:#f5eee1;overflow:hidden;position:relative}
+ .guide-cover{background:#fff;display:flex;flex-direction:column;padding-top:18mm}
+ .cover-brand{margin-bottom:50mm;font-size:14px}
+ .guide-cover h1{font-size:47px;line-height:1.2}
+ .guide-kicker{font-size:17px}.guide-subtitle{font-size:20px;margin-top:20px!important}.guide-intro{font-size:18px}
+ .cover-watermark{font-size:60px;margin:auto 0 45mm}
+ .cover-author{margin-top:0!important;font-size:14px}
+ .guide-article{border:0;border-radius:0;background:transparent;overflow:visible}
+ .guide-section:last-child{break-after:auto;page-break-after:auto}
+ .print-top{display:block;color:#6e7357;font-size:12px;font-weight:700;margin-bottom:10px}
+ .print-bottom{display:flex;justify-content:space-between;position:absolute;bottom:10mm;left:15mm;right:15mm;border-top:1px solid #6e7357;padding-top:6px;font-size:10px;color:#6e7357}
+ .section-heading{margin:6px 0 12px;gap:10px}.section-heading h2{font-size:30px;line-height:1.21}
+ .section-number{font-size:14px;padding:4px 8px}
+ .guide-section h3{font-size:16px;margin:10px 0 5px}
+ .guide-section p{font-size:14px;line-height:1.45;margin:8px 0}
+ .guide-section .visual{max-width:100%;border-radius:0;margin:9px 0}
+ .guide-section .visual img{width:100%;max-height:285px;object-fit:contain}
+ .guide-section .visual.anatomy img{max-height:255px}
+ .labels{font-size:11px;padding:6px;line-height:1.3}.labels-5{font-size:10px}
+ .callout{font-size:14px;padding:9px 12px;margin:10px 0;line-height:1.45;background:#e8e1d2}
+ .guide-section .note,.guide-section .references p{font-size:11.5px;line-height:1.35}
+ .guide-button{font-size:13px;min-height:0;padding:8px 13px;border-radius:5px}
+ .course-links{margin:7px 0;gap:8px;display:flex}
+ .references{margin-top:10px;padding-top:6px}
+ #start .visual img{max-height:188px}
+ #start .section-heading{margin-bottom:5px}
+ #start .visual{margin:4px 0 8px}
+ #start p{font-size:13px}
+}

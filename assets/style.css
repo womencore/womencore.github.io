@@ -270,3 +270,18 @@ h2.title{font-size:clamp(28px,4vw,42px);line-height:1.3;font-weight:900;letter-s
 .sns-links a{display:flex;flex-direction:column;text-decoration:none;background:var(--bg-2);border-radius:14px;padding:16px 18px}
 .sns-links b{font-size:16px}.sns-links span{font-size:13px;color:var(--muted)}
 @media (max-width:640px){.sns-links{grid-template-columns:1fr}}
+
+
+/* Expanded home-page menu with free guide. */
+@media (min-width:1121px){
+ .guide-nav-expanded .nav{gap:10px;font-size:13px}
+ .guide-nav-expanded .wrap{gap:12px}
+ .guide-nav-expanded .lang{padding:6px 10px;font-size:13px}
+}
+@media (max-width:1120px){
+ .guide-nav-expanded .nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);margin:0}
+ .guide-nav-expanded .nav.open{display:flex}
+ .guide-nav-expanded .nav a{padding:14px 24px;border-top:1px solid var(--line)}
+ .guide-nav-expanded .menu-btn{display:block;margin-left:0}
+ .guide-nav-expanded .lang{margin-left:auto}
+}
