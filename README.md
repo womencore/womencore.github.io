@@ -51,5 +51,5 @@ GitHub Actions가 매일 아침 인스타그램·유튜브(·네이버 블로그
 - Two orientation videos, an OT equipment/self-check guide, and eight weekly videos (explanation + workout for each week).
 - Approved purchase terms: USD 119; 365 days. `COURSE_BLOCK_PRICE=119.00`, `COURSE_BLOCK_ACCESS_DAYS=365`.
 - `COURSE_BLOCK_VIDEO_IDS` is a sensitive production-only environment variable with ten IDs in the verified curriculum order. Never commit IDs to this public repo.
-- English captions are in preparation. Never set `COURSE_BLOCK_CAPTIONS_READY=true` or `COURSE_BLOCK_LIVE_ENABLE=true` without verifying the captions, video mapping, and checkout. Both flags and PayPal live mode are required for real Block sales; until then it remains sandbox and does not return video IDs.
+- English captions confirmed by the owner and launch approved 2026-12-27. Never set `COURSE_BLOCK_CAPTIONS_READY=true` or `COURSE_BLOCK_LIVE_ENABLE=true` without verifying the captions, video mapping, and checkout. Both flags and PayPal live mode are required for real Block sales; until then it remains sandbox and does not return video IDs.
 - Course refunds/expiry, SKU and token-purpose checks are tested independently of the 7-Day Core Reset and e-book checkout. The OT guide has no public health-data posting requirement.

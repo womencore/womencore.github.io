@@ -46,7 +46,7 @@ async function select(i){
   const sequence=++requestSequence;active=i;const l=lessons[i];
   $('#lesson-day').textContent=l.day+' · '+l.module;$('#lesson-title').textContent=l.title;$('#lesson-tip').textContent=l.tip;
   rows[i]?.closest('details')?.setAttribute('open','');update();
-  if(demo){playerNotice('Lesson preview', 'Videos and English captions are being prepared.');return}
+  if(demo){playerNotice('Lesson preview', 'Paid lesson videos are not shown in the preview.');return}
   playerNotice('Loading your lesson…','');
   try{
     const d=await api({action:'lesson',token,lesson:i});if(sequence!==requestSequence)return;
