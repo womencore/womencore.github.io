@@ -24,8 +24,13 @@
     $('#checkout').scrollIntoView(); $('#done').focus({ preventScroll: true });
   }
 
+  // 자가 체크에서 ?buy=six-weeks 처럼 오면 그 책을 미리 골라 둬요.
+  var want = new URLSearchParams(location.search).get('buy');
+  document.querySelectorAll('input[name=sku]').forEach(function (r) { if (r.value === want) r.checked = true; });
+
   document.querySelectorAll('[data-buy]').forEach(function (b) {
     b.addEventListener('click', function () {
+      if (typeof window.gtag === 'function') window.gtag('event', 'ebook_buy_click', { sku: b.dataset.buy });
       $('#done').hidden = true; $('#pay').hidden = false;
       var radio = $('input[name=sku][value=' + b.dataset.buy + ']');
       radio.checked = true;

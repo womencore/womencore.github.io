@@ -133,74 +133,68 @@
   <div class="wrap" style="text-align:center">
     <span class="eyebrow">Free · 1 minute</span>
     <h2 class="title">Diastasis recti self-check</h2>
-    <p class="lead" style="margin:0 auto">Answer 7 questions to see where your core is now. We'll send your report to you.</p>
+    <p class="lead" style="margin:0 auto">Answer 7 quick questions to find the belly type closest to yours and where to start.</p>
     <div class="btn-row" style="justify-content:center;margin:20px auto 0"><a class="btn btn-ghost" href="resources/">Free postpartum core recovery guide · PDF</a></div>
   </div>
   <div class="wrap">
-    <div class="quiz" id="quiz">
+    <div class="quiz type-quiz" id="type-quiz">
       <div class="quiz-progress"><i></i></div>
       <div class="quiz-ask">
         <div class="quiz-count"></div>
-        <p class="quiz-q" aria-live="polite"></p>
-        <div class="quiz-answers"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div>
+        <p class="quiz-q" tabindex="-1" aria-live="polite"></p>
+        <div class="quiz-answers"></div>
+        <button type="button" class="quiz-back" hidden>← Back</button>
       </div>
       <div class="quiz-result" hidden>
         <span class="score"></span>
-        <h3></h3>
-        <p class="tier-text"></p>
-        <p class="notice" hidden>If you notice leaking or heaviness, please see a doctor before exercising. After that, we can plan your training together.</p>
-        <div class="selftest">
-          <b>Check with your fingers at home</b>
-          <ol>
-            <li>Lie on your back with knees bent. Place your fingertips side by side, across the midline, above, around and below your belly button.</li>
-            <li>Breathe out and gently lift your head and shoulders.</li>
-            <li>Feel how many fingers sink in, whether the midline domes up, and whether it feels firm or soft.</li>
-          </ol>
-          How well your abdomen takes load matters more than finger count. This is a guide for exercise, not a medical diagnosis.
+        <h3 tabindex="-1"></h3>
+        <div class="type-text"></div>
+        <div class="type-book selftest" hidden>
+          <b>Your next step: Three Kids and a Flat Belly</b>
+          <p>This was the short version. The e-book has the full checklist for each belly type, then a 7-day routine of 10–15 minutes a day that you can start with any type.</p>
+          <p>The bundle adds the first-6-weeks guide and the husband's guide. All three PDFs are $35, or $19 for this book alone.</p>
+          <a class="btn btn-yellow" data-event="self_check_ebook_click" href="https://womencore-shop.vercel.app/en/ebooks/#checkout">Get the 3 e-books · $35</a>
         </div>
-        <form class="lead-form" id="lead-form">
-          <b style="font-size:18px">Get my report</b>
-          <label>Name<input name="name" required autocomplete="name"></label>
-          <label>Email or phone (with country code)<input name="contact" required></label>
-          <label>Time since birth
-            <select name="birth" required>
-              <option value="">Select</option><option>Under 6 weeks</option><option>6 weeks – 6 months</option><option>6 – 12 months</option><option>1 – 3 years</option><option>3+ years</option><option>Pregnant</option>
-            </select>
-          </label>
-          <input type="hidden" name="result" id="lead-result">
-          <label class="agree"><input type="checkbox" required> I agree to share my name and contact so womencore can send my report and consultation info. (Deleted once no longer needed.)</label>
-          <button class="btn btn-primary" type="submit">Send my report</button>
-          <p class="form-msg" aria-live="polite"></p>
-        </form>
+        <div class="type-early selftest" hidden>
+          <b>For right now: Natural Recovery, Your First 6 Weeks</b>
+          <p>What your body is doing in weeks 1–2, 3–4 and 5–6, what to do and what to leave for later. PDF, $14.</p>
+          <a class="btn btn-yellow" data-event="self_check_ebook_click" href="https://womencore-shop.vercel.app/en/ebooks/?buy=six-weeks#checkout">See the 6-week e-book</a>
+        </div>
         <div class="btn-row" style="margin-top:16px">
-          <a class="btn btn-yellow" data-link="diagnosisForm" href="#program">Book a Core Assessment</a>
+          <a class="btn btn-ghost type-free" data-event="self_check_guide_click" href="resources/postpartum-core-check-en.pdf" target="_blank" rel="noopener">Free self-check guide · PDF</a>
           <button type="button" class="btn btn-ghost quiz-again">Start over</button>
         </div>
+        <p class="type-note">This is a guide for exercise, not a medical diagnosis. Please have your postpartum checkup before you start exercising.</p>
       </div>
     </div>
   </div>
-  <script type="application/json" id="quiz-text">
+  <script type="application/json" id="type-quiz-text">
   {
     "questions":[
-      {"q":"Your weight is mostly back, but your lower belly still sticks out?"},
-      {"q":"When you lift your head lying down, does the middle of your belly dome up?"},
-      {"q":"When you press the midline above or below your belly button, do your fingers sink in?"},
-      {"q":"Even with Pilates or home workouts, you can't feel your abs engaging?"},
-      {"q":"Do you often have back, pelvic or wrist pain?"},
-      {"q":"Does your bra band or rib cage feel wider than before pregnancy?"},
-      {"q":"Do you leak or feel heaviness when you cough, sneeze or jump?","safety":true}
+      {"q":"Where do you notice your belly most?","a":[["Upper belly, just below my breastbone","rib"],["My whole belly, and it feels hard","pressure"],["Lower belly, like early pregnancy","tilt"],["It's soft and feels like it has no strength","tone"],["It's more tight below my breastbone than sticking out","breath"],["None of these",""]]},
+      {"q":"What happens when you breathe in?","a":[["My chest rises first","rib"],["My belly balloons out a lot","pressure"],["My shoulders lift and my belly hardly moves","breath"],["None of these",""]]},
+      {"q":"What happens when you try to engage your abs?","a":[["My belly pushes outward","pressure"],["Nothing much happens","tone"],["Neither of these",""]]},
+      {"q":"Look at yourself in a mirror. What stands out?","a":[["I look wide at the sides of my waist","rib"],["My lower back arches a lot","tilt"],["My arms and legs are slim, but my belly sticks out","tone"],["None of these",""]]},
+      {"q":"Which one feels most like you?","a":[["It feels tight around my bra line","rib"],["My belly looks bigger after a workout","pressure"],["My lower back often hurts","tilt"],["It's hard to take a deep breath","breath"],["I can't feel my abs","tone"],["None of these",""]]},
+      {"q":"And which of these happens often?","a":[["I sigh a lot","rib"],["My belly bulges when I brace or lift","pressure"],["The front of my pants never sits flat","tilt"],["My breath feels like it won't go down","breath"],["My belly sticks out more the longer I stand","tone"],["None of these",""]]},
+      {"q":"Last one, for safety. Pick the first that is true for you.","a":[["I leak or feel heaviness when I cough, sneeze or jump","doctor"],["I have ongoing pain, or a lump in one spot on my belly","doctor"],["I'm pregnant","pregnant"],["I gave birth less than 6 weeks ago","early"],["None of these",""]]}
     ],
-    "scoreLabel":"{n} of {t}",
-    "tiers":[
-      {"title":"Keep up the basics","text":"Few signals right now. Taking care of your breath and posture is a good way to keep recovering."},
-      {"title":"There are signs worth checking","text":"Your abdominal wall may not yet be taking load well. Getting the order right matters more than doing more."},
-      {"title":"Check in with a specialist","text":"Several signals overlap. Rather than adding more exercise alone, start with the stage that fits your body, 1:1."}
-    ],
-    "formPending":"Report delivery is being set up. Please send a screenshot of your result to @womencore_ on Instagram and we'll reply.",
-    "formDone":"Thank you. Your report is on its way.",
-    "formError":"Something went wrong. Please try again."
+    "types":{
+      "rib":{"name":"Flared rib cage type","why":"Your ribs opened up to make room in late pregnancy. If they stay lifted, pressure in your belly keeps going up and the upper belly can stay round.","start":"bring your ribs down and let your diaphragm move freely."},
+      "pressure":{"name":"High abdominal pressure type","why":"You may be putting in the effort, but in the opposite direction. When you brace by pushing out, your belly bulges instead of supporting you.","start":"relearn how to breathe and create strength without pushing your belly out."},
+      "tilt":{"name":"Anterior pelvic tilt type","why":"When the front of your thighs is tight and your lower abs aren't helping, your pelvis tips forward and your lower belly can stick out.","start":"find a neutral pelvis and wake up your lower abs."},
+      "breath":{"name":"Stuck diaphragm type","why":"Pregnancy can leave you breathing mostly into your chest and shoulders. Your diaphragm and ribs may not be moving as much as they could.","start":"let your ribs move with your breath and feel your diaphragm lower."},
+      "tone":{"name":"Low-tone belly type","why":"The muscle is there, but it may not be switching on well yet. Harder workouts are not the first answer.","start":"use gentle, low-intensity work that connects your breath and your core."}
+    },
+    "special":{
+      "doctor":{"label":"Check this first","title":"Please see a doctor before you start exercising","text":["Leaking, heaviness, ongoing pain or a lump can have different causes, so have them checked by your doctor or midwife first.","Once you know what's behind it, you can choose exercises that fit your body."]},
+      "pregnant":{"label":"For after birth","title":"Come back to this check after your baby arrives","text":["These belly types are for the months after birth. For now, ask your doctor or midwife which exercise is right for you."]},
+      "early":{"label":"Your first 6 weeks","title":"Rest and gentle recovery come first","early":true,"text":["It's too early to decide on a belly type. Your body is still changing week by week.","Have your postpartum checkup, then take this check again."]},
+      "unclear":{"label":"Your result","sell":true,"title":"No single type stands out","text":["Your answers don't point clearly to one type. That's common, and types can be mixed.","Start with your breath and posture, and use the full checklists to look more closely."]}
+    }
   }
   </script>
+  <script src="type-check.js" defer></script>
 </section>
 
 <section id="program">
@@ -208,7 +202,7 @@
     <span class="eyebrow">Programs</span>
     <h2 class="title">It starts with a consultation</h2>
     <p class="lead">The 8-week program is offered after a Core Assessment Session. The session is a consultation, not a workout, and there is no obligation to join.</p>
-    <p><a href="classes/"><strong class="mark">See 3 online courses you can follow on your own →</strong></a></p>
+    <p><a href="classes/"><strong class="mark">See 2 online courses you can follow on your own →</strong></a></p>
     <p><a href="blog/"><strong class="mark">Read the WomenCore blog →</strong></a></p>
     <p><a href="https://womencore-shop.vercel.app/en/ebooks/"><strong class="mark">Read at your own pace: 3 English e-books for moms and husbands, from $9 →</strong></a></p>
     <div class="programs programs-2">
