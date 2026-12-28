@@ -53,3 +53,8 @@ GitHub Actions가 매일 아침 인스타그램·유튜브(·네이버 블로그
 - `COURSE_BLOCK_VIDEO_IDS` is a sensitive production-only environment variable with ten IDs in the verified curriculum order. Never commit IDs to this public repo.
 - English captions confirmed by the owner and launch approved 2026-12-27. Never set `COURSE_BLOCK_CAPTIONS_READY=true` or `COURSE_BLOCK_LIVE_ENABLE=true` without verifying the captions, video mapping, and checkout. Both flags and PayPal live mode are required for real Block sales; until then it remains sandbox and does not return video IDs.
 - Course refunds/expiry, SKU and token-purpose checks are tested independently of the 7-Day Core Reset and e-book checkout. The OT guide has no public health-data posting requirement.
+
+## 전자책 후기
+- 쓰는 곳: en/ebooks/review/ (구매자는 주문번호 + 페이팔 이메일, 무료 독자는 1회용 코드). 관리: en/ebooks/review-admin/
+- 후기는 비공개 Blob의 reviews/ 폴더에 저장. 승인한 후기만 /api/reviews 로 공개. 이메일은 저장하지 않음
+- 관리 열쇠는 버셀 환경변수 REVIEW_ADMIN_KEY (32자 이상). 열쇠를 바꾸면 아직 안 쓴 무료 코드도 무효가 됨. 이 저장소에 열쇠를 적지 말 것

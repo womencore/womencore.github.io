@@ -61,3 +61,25 @@ fieldset i{display:block;font-style:normal;font-size:14px;color:var(--ink-2)}
 .author img{width:100%;height:auto;border-radius:16px}
 .bundle-note{font-size:15px;color:var(--ink-2);margin-bottom:18px}
 @media(max-width:700px){.story{padding:44px 0}.author{grid-template-columns:1fr;gap:22px}.author img{max-width:200px}}
+.review-list{display:grid;gap:14px;margin-top:22px}
+.review-card{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
+.review-card b,.review-card small{display:block}
+.review-card small{color:var(--muted);margin-top:4px}
+.review-card p{margin-top:10px;white-space:pre-line;overflow-wrap:anywhere}
+.review-card .btn-row{margin-top:14px}
+.review-page{padding:48px 0 80px}
+.review-page .wrap{max-width:640px}
+.review-page h1{font-size:clamp(28px,5vw,40px);line-height:1.2;font-weight:900;letter-spacing:-.03em;margin-bottom:12px}
+.review-page h2{font-size:22px;font-weight:900;margin:36px 0 8px}
+.review-page form,#by-order,#by-code{display:grid;gap:18px}
+.review-page [hidden]{display:none!important}
+.review-page form{margin-top:28px}
+.review-page form>label,#by-order label,#by-code label,.stars legend{font-size:15px;font-weight:700}
+.review-page input:not([type=radio]):not([type=checkbox]),.review-page textarea,.review-page select{display:block;width:100%;font:inherit;font-size:16px;padding:12px 14px;margin-top:6px;border:1.5px solid #8a8a8a;border-radius:10px;background:#fff}
+.review-page small{font-weight:400;color:var(--muted)}
+.stars{margin-bottom:0}
+.stars legend{margin-bottom:8px}
+.stars label{grid-template-columns:22px 1fr;padding:10px 14px}
+.review-page .agree{display:grid;grid-template-columns:22px 1fr;gap:10px;font-weight:400!important;font-size:14px!important}
+.review-page .link{justify-self:start;background:none;border:0;padding:8px 0;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.code-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px;align-items:end}

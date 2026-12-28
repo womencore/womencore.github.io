@@ -20,6 +20,7 @@
   function done(d) {
     fillLinks($('#links'), d.links);
     $('#order-no').textContent = d.orderId;
+    $('#review-link').href = 'review/?order=' + encodeURIComponent(d.orderId);
     $('#pay').hidden = true; $('#done').hidden = false;
     $('#checkout').scrollIntoView(); $('#done').focus({ preventScroll: true });
   }
@@ -48,6 +49,19 @@
       else out.textContent = d.error === 'not found' ? 'We couldn’t find that order. Check the order number and use the email on your PayPal payment.' : 'We couldn’t check your order just now. Try again in a minute.';
     }).catch(function () { out.textContent = 'We couldn’t check your order just now. Try again in a minute.'; });
   });
+
+  // 승인된 후기가 있을 때만 보여요.
+  api('reviews').then(function (d) {
+    if (!d.ok || !d.reviews || !d.reviews.length) return;
+    d.reviews.forEach(function (r) {
+      var c = document.createElement('article'); c.className = 'review-card';
+      [['b', r.name + ' · ' + r.rating + ' out of 5'], ['small', r.book + ' · ' + (r.free ? 'Received a free copy' : 'Verified purchase') + ' · ' + r.date], ['p', r.text]].forEach(function (x) {
+        var e = document.createElement(x[0]); e.textContent = x[1]; c.appendChild(e);
+      });
+      $('#review-list').appendChild(c);
+    });
+    $('#reviews').hidden = false;
+  }).catch(function () {});
 
   function buttons() {
     msg.textContent = '';

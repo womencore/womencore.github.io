@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leave a review | WomenCore e-books</title>
+<meta name="robots" content="noindex">
+<script>if(location.hostname==='womencore.github.io')location.replace('https://womencore-shop.vercel.app/en/ebooks/review/'+location.search+location.hash)</script>
+<link rel="icon" href="../../../favicon.ico">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../shop.css">
+<script defer src="review.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../" aria-label="WomenCore e-books"><img src="../../../assets/logo.jpg" alt="WomenCore logo"></a></div></header>
+<main class="review-page">
+  <div class="wrap">
+    <h1>How was the e-book?</h1>
+    <p>Tell other moms what helped and what didn’t. Honest reviews are welcome, good or bad.</p>
+    <form id="review">
+      <fieldset class="stars"><legend>Your rating</legend>
+        <label><input type="radio" name="rating" value="5" required><span>5 · Loved it</span></label>
+        <label><input type="radio" name="rating" value="4"><span>4 · Good</span></label>
+        <label><input type="radio" name="rating" value="3"><span>3 · Okay</span></label>
+        <label><input type="radio" name="rating" value="2"><span>2 · Not great</span></label>
+        <label><input type="radio" name="rating" value="1"><span>1 · Didn’t help</span></label>
+      </fieldset>
+      <label>Your review<textarea name="text" rows="6" minlength="10" maxlength="1500" required></textarea></label>
+      <label>Name to show<input name="name" maxlength="40" required autocomplete="off"><small>A first name or initials is fine.</small></label>
+      <div id="by-order">
+        <label>Order number<input name="orderId" autocomplete="off"></label>
+        <label>Email on your PayPal payment<input name="email" type="email" autocomplete="email"><small>Only used to check your order. We don’t save or show it.</small></label>
+        <button type="button" class="link" id="to-code">I got a free copy and have a review code</button>
+      </div>
+      <div id="by-code" hidden>
+        <label>Review code<input name="code" autocomplete="off"></label>
+        <label>Which e-book did you read?<select name="book"><option value="three-kids">Three Kids and a Flat Belly</option><option value="six-weeks">Natural Recovery: Your First 6 Weeks</option><option value="husband">A Postpartum Guide for Husbands</option><option value="bundle">All three e-books</option></select></label>
+        <p><small>Your review will say “Received a free copy”.</small></p>
+        <button type="button" class="link" id="to-order">I bought the e-book</button>
+      </div>
+      <label class="agree"><input type="checkbox" name="agree" required><span>WomenCore may show my review, rating and the name above on its website. I can email apsnd11@gmail.com to have it removed.</span></label>
+      <button class="btn btn-primary">Send my review</button>
+      <p class="msg" role="status"></p>
+    </form>
+    <div id="thanks" hidden tabindex="-1"><h2>Thank you for your review</h2><p>We check that it’s a real review before it appears on the page.</p><a class="btn btn-ghost" href="../">Back to the e-books</a></div>
+  </div>
+</main>
+</body>
+</html>
