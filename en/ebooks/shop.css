@@ -67,6 +67,10 @@ fieldset i{display:block;font-style:normal;font-size:14px;color:var(--ink-2)}
 .review-card small{color:var(--muted);margin-top:4px}
 .review-card p{margin-top:10px;white-space:pre-line;overflow-wrap:anywhere}
 .review-card .btn-row{margin-top:14px}
+.gift-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.gift-row span{min-width:0;overflow-wrap:anywhere}
+.gift-row .btn{flex:none;padding:8px 14px;font-size:.85rem}
+#gifts .review-card{margin-top:14px}
 .review-page{padding:48px 0 80px}
 .review-page .wrap{max-width:640px}
 .review-page h1{font-size:clamp(28px,5vw,40px);line-height:1.2;font-weight:900;letter-spacing:-.03em;margin-bottom:12px}

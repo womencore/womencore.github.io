@@ -10,9 +10,10 @@ globalThis.fetch = async (url) => {
   const amount = { currency_code: 'USD', value: '35.00' };
   return R({ status: 'COMPLETED', payer: { email_address: 'Mom@x.com' }, purchase_units: [{ custom_id: 'bundle', amount, payments: { captures: [{ status: capture, amount }] } }] });
 };
-const { store } = await import('../lib/reviews.js');
+const { store, giftLog } = await import('../lib/reviews.js');
 const pub = await import('../api/reviews.js'), admin = await import('../api/reviews-admin.js');
-const db = new Map();
+const db = new Map(), sent = new Map();
+Object.assign(giftLog, { save: async (g) => { sent.set(g.code, g); }, all: async () => [...sent.values()].map((g) => ({ ...g, got: 0, first: null })) });
 Object.assign(store, { read: async (i) => db.get(i) || null, write: async (r) => { db.set(r.id, r); }, ids: async () => [...db.keys()], remove: async (i) => { db.delete(i); } });
 const post = (m, b, k) => m.POST(new Request('https://s/', { method: 'POST', body: JSON.stringify(b), headers: k ? { Authorization: 'Bearer ' + k } : {} }));
 const K = process.env.REVIEW_ADMIN_KEY;
@@ -58,8 +59,8 @@ test('admin needs the key; bad input refused', async () => {
 test('free e-book link: signed book, expiry, and one review for that book', async () => {
   const gift = await import('../api/gift.js');
   const g = (q) => gift.GET(new Request('https://s/api/gift?' + q));
-  const { code } = await (await post(admin, { action: 'gift', sku: 'husband' }, K)).json();
-  assert.equal((await post(admin, { action: 'gift', sku: 'x' }, K)).status, 400);
+  const { code } = await (await post(admin, { action: 'gift', sku: 'husband', name: 'amy' }, K)).json();
+  assert.equal((await post(admin, { action: 'gift', sku: 'x', name: 'amy' }, K)).status, 400);
   const d = await (await g('c=' + code)).json();
   assert.equal(d.books.length, 1);
   const pdf = await gift.GET(new Request('https://s' + d.books[0].url));
@@ -75,4 +76,16 @@ test('free e-book link: signed book, expiry, and one review for that book', asyn
   } finally { Date.now = now; }
   assert.deepEqual([[...db.values()][0].book, [...db.values()][0].free], ['husband', true]);
   assert.equal((await post(pub, { ...base, code })).status, 409);
+});
+
+test('gift list shows who was sent a link and who reviewed', async () => {
+  sent.clear();
+  const { newGift } = await import('../lib/reviews.js'); const code = newGift('bundle');
+  assert.equal((await post(admin, { action: 'gift', sku: 'bundle' }, K)).status, 400);
+  assert.equal((await post(admin, { action: 'gift', code: code.slice(0, -1) + 'Z', name: 'a' }, K)).status, 400);
+  assert.equal((await post(admin, { action: 'gift', code, name: 'mom_a' }, K)).status, 200);
+  const seen = async () => (await (await admin.GET(new Request('https://s/', { headers: { Authorization: 'Bearer ' + K } }))).json()).gifts[0];
+  let g = await seen(); assert.deepEqual([g.name, g.total, g.reviewed], ['mom_a', 3, false]);
+  await post(pub, { ...base, code }); g = await seen(); assert.equal(g.reviewed, true);
+  assert.ok(!JSON.stringify(await shown()).includes('mom_a'));
 });
