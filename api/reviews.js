@@ -1,6 +1,6 @@
 import { getOrder, paidProduct, validOrderId, isLive } from '../lib/paypal.js';
 import { json, readBody, fail } from '../lib/http.js';
-import { store, allReviews, validCode, reviewId, BOOKS } from '../lib/reviews.js';
+import { store, allReviews, validCode, readGift, reviewId, BOOKS } from '../lib/reviews.js';
 
 // 승인된 후기만, 공개해도 되는 항목만 보여 줘요.
 export async function GET() {
@@ -18,9 +18,11 @@ export async function POST(request) {
   try {
     let source, book, free = false;
     if (code) {
-      if (!validCode(code)) return json({ error: 'not found' }, 404);
-      if (!Object.hasOwn(BOOKS, s(b.book))) return json({ error: 'input' }, 400);
-      source = code; book = s(b.book); free = true;
+      const gift = readGift(code);
+      if (!gift && !validCode(code)) return json({ error: 'not found' }, 404);
+      book = gift ? gift.sku : s(b.book);
+      if (!Object.hasOwn(BOOKS, book)) return json({ error: 'input' }, 400);
+      source = code; free = true;
     } else {
       if (!validOrderId(orderId) || !mail) return json({ error: 'not found' }, 404);
       const order = await getOrder(orderId);

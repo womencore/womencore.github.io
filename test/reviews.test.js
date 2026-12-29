@@ -39,7 +39,7 @@ test('wrong email, refunded and unknown orders are refused', async () => {
   capture = 'REFUNDED'; assert.equal((await post(pub, { ...base, orderId: ID, email: 'mom@x.com' })).status, 404);
 });
 test('free code works once and is always marked free', async () => {
-  const { code } = await (await post(admin, { action: 'code' }, K)).json();
+  const { newCode } = await import('../lib/reviews.js'); const code = newCode();
   const b = { ...base, code, book: 'husband', free: false };
   assert.equal((await post(pub, { ...b, code: code.slice(0, -1) + (code.endsWith('0') ? '1' : '0') })).status, 404);
   assert.equal((await post(pub, { ...b, book: 'constructor' })).status, 400);
@@ -48,9 +48,31 @@ test('free code works once and is always marked free', async () => {
   assert.equal([...db.values()][0].free, true);
 });
 test('admin needs the key; bad input refused', async () => {
-  assert.equal((await post(admin, { action: 'code' })).status, 401);
-  assert.equal((await post(admin, { action: 'code' }, 'x')).status, 401);
+  assert.equal((await post(admin, { action: 'gift', sku: 'bundle' })).status, 401);
+  assert.equal((await post(admin, { action: 'gift', sku: 'bundle' }, 'x')).status, 401);
   assert.equal((await admin.GET(new Request('https://s/'))).status, 401);
   assert.equal((await post(admin, { action: 'delete', id: '../x' }, K)).status, 400);
   for (const x of [{ rating: 6 }, { rating: '5' }, { text: 'short' }, { agree: false }, { name: '' }, { name: 'a'.repeat(41) }]) assert.equal((await post(pub, { ...base, orderId: ID, email: 'mom@x.com', ...x })).status, 400);
+});
+
+test('free e-book link: signed book, expiry, and one review for that book', async () => {
+  const gift = await import('../api/gift.js');
+  const g = (q) => gift.GET(new Request('https://s/api/gift?' + q));
+  const { code } = await (await post(admin, { action: 'gift', sku: 'husband' }, K)).json();
+  assert.equal((await post(admin, { action: 'gift', sku: 'x' }, K)).status, 400);
+  const d = await (await g('c=' + code)).json();
+  assert.equal(d.books.length, 1);
+  const pdf = await gift.GET(new Request('https://s' + d.books[0].url));
+  assert.equal(pdf.status, 200); assert.match(await pdf.text(), /^%PDF/);
+  assert.equal((await g(`c=${code}&f=three-kids`)).status, 403);
+  assert.equal((await g(`c=${code.replace('GIFT-H', 'GIFT-B')}&f=three-kids`)).status, 403);
+  assert.equal((await g('c=' + code.replace(/H\d{5}/, 'H99999'))).status, 404);
+  assert.equal((await g('')).status, 404);
+  const now = Date.now; Date.now = () => now() + 16 * 864e5;
+  try {
+    assert.equal((await g('c=' + code)).status, 410); assert.equal((await g(`c=${code}&f=husband`)).status, 403);
+    assert.equal((await post(pub, { ...base, code, book: 'bundle' })).status, 200);
+  } finally { Date.now = now; }
+  assert.deepEqual([[...db.values()][0].book, [...db.values()][0].free], ['husband', true]);
+  assert.equal((await post(pub, { ...base, code })).status, 409);
 });

@@ -9,6 +9,9 @@
   document.getElementById('to-order').onclick = function () { mode(false); f.orderId.focus(); };
   f.code.value = q.get('code') || ''; f.orderId.value = q.get('order') || '';
   mode(!!f.code.value);
+  // 무료 전자책 링크 코드에는 책 이름이 들어 있어서 다시 묻지 않아요.
+  function which() { document.getElementById('which').hidden = /^\s*gift-/i.test(f.code.value); }
+  f.code.addEventListener('input', which); which();
   var ERR = {
     'not found': 'We couldn’t match that. Check your order number and PayPal email, or your review code.',
     already: 'We already have a review for this order or code. Thank you!',

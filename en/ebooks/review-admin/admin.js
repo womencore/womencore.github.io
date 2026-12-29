@@ -40,11 +40,12 @@
     }).catch(bad);
   }
   $('#make').onclick = function () {
-    api({ action: 'code' }).then(function (d) {
-      var i = el('input'); i.readOnly = true; i.value = 'https://womencore-shop.vercel.app/en/ebooks/review/?code=' + d.code; i.setAttribute('aria-label', '무료 후기 링크');
+    var pick = $('#sku'), label = pick.options[pick.selectedIndex].text;
+    api({ action: 'gift', sku: pick.value }).then(function (d) {
+      var i = el('input'); i.readOnly = true; i.value = 'https://womencore-shop.vercel.app/en/ebooks/free/?code=' + d.code; i.setAttribute('aria-label', '무료 전자책 링크: ' + label);
       var b = el('button', '복사', 'btn btn-ghost'), row = el('div', '', 'code-row');
       b.onclick = function () { i.select(); navigator.clipboard.writeText(i.value).then(function () { b.textContent = '복사했어요'; }).catch(function () {}); };
-      row.appendChild(i); row.appendChild(b); $('#codes').prepend(row);
+      row.appendChild(i); row.appendChild(b); $('#codes').prepend(row); $('#codes').prepend(el('small', label));
     }).catch(bad);
   };
   load();
