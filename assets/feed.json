@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-30T01:53:57.444401+00:00",
+ "updated": "2026-12-31T01:44:34.965735+00:00",
  "items": [
+  {
+   "source": "youtube",
+   "date": "2026-12-30T13:51:25+00:00",
+   "url": "https://www.youtube.com/watch?v=EhxE4iKp6VU",
+   "title": "애 낳고 나온 배 뱃살일까, 복직근이개일까?",
+   "image": "https://i.ytimg.com/vi/EhxE4iKp6VU/hqdefault.jpg"
+  },
   {
    "source": "instagram",
    "date": "2026-12-28T17:11:22+00:00",
@@ -77,13 +84,6 @@
    "url": "https://www.youtube.com/watch?v=G-_-XiScNU4",
    "title": "아내가 또 운동을 그만뒀다면…!",
    "image": "https://i.ytimg.com/vi/G-_-XiScNU4/hqdefault.jpg"
-  },
-  {
-   "source": "youtube",
-   "date": "2026-10-18T06:19:02+00:00",
-   "url": "https://www.youtube.com/watch?v=Apb4kj1xz2U",
-   "title": "엄마들한테 11자 복근 말리는 이유",
-   "image": "https://i.ytimg.com/vi/Apb4kj1xz2U/hqdefault.jpg"
   }
  ]
 }
