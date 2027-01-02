@@ -65,6 +65,8 @@ test('free e-book link: signed book, expiry, and one review for that book', asyn
   assert.equal(d.books.length, 1);
   const pdf = await gift.GET(new Request('https://s' + d.books[0].url));
   assert.equal(pdf.status, 200); assert.match(await pdf.text(), /^%PDF/);
+  assert.match(pdf.headers.get('content-disposition'), /^attachment/);
+  assert.match((await g(`c=${code}&f=husband&view=1`)).headers.get('content-disposition'), /^inline/);
   assert.equal((await g(`c=${code}&f=three-kids`)).status, 403);
   assert.equal((await g(`c=${code.replace('GIFT-H', 'GIFT-B')}&f=three-kids`)).status, 403);
   assert.equal((await g('c=' + code.replace(/H\d{5}/, 'H99999'))).status, 404);

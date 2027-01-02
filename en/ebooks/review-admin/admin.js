@@ -20,7 +20,7 @@
   function showGifts(gifts) {
     var groups = [
       ['아직 안 받은 분', gifts.filter(function (g) { return !g.got && !g.reviewed; })],
-      ['받았고 후기는 아직인 분', gifts.filter(function (g) { return g.got && !g.reviewed; })],
+      ['받기를 눌렀고 후기는 아직인 분', gifts.filter(function (g) { return g.got && !g.reviewed; })],
       ['후기를 쓴 분', gifts.filter(function (g) { return g.reviewed; })]
     ];
     $('#gift-sum').textContent = '모두 ' + gifts.length + '명 · ' + groups.map(function (x) { return x[0] + ' ' + x[1].length; }).join(' · ');
@@ -30,7 +30,7 @@
       var c = el('article', '', 'review-card'); c.appendChild(el('b', x[0] + ' (' + x[1].length + '명)'));
       x[1].forEach(function (g) {
         var row = el('div', '', 'gift-row'), t = el('span', g.name);
-        t.appendChild(el('small', g.got ? day(g.first) + '에 처음 받음 · ' + g.total + '권 중 ' + g.got + '권' : day(g.until) + '까지 받을 수 있음'));
+        t.appendChild(el('small', g.got ? day(g.first) + '에 처음 누름 · ' + g.total + '권 중 ' + g.got + '권' : day(g.until) + '까지 받을 수 있음'));
         var b = el('button', '링크 복사', 'btn btn-ghost');
         b.onclick = function () { navigator.clipboard.writeText(LINK + g.code).then(function () { b.textContent = '복사했어요'; }).catch(function () {}); };
         row.appendChild(t); row.appendChild(b); c.appendChild(row);
